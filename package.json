@@ -1,0 +1,10 @@
+{
+  "name": "meal-match",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update-recipes": "node scripts/update-recipes.js",
+    "build-offline": "node scripts/update-recipes.js --offline",
+    "test": "node scripts/test-ingredients.js"
+  }
+}
