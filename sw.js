@@ -1,9 +1,10 @@
 /* Meal Match offline support. Bump VERSION when you change the app files so phones pick up the update. */
-const VERSION = "meal-match-v8";
+const VERSION = "meal-match-v9";
 const SHELL = ["./", "index.html", "app.js", "lib/ingredients.js", "lib/classify.js", "lib/sync.js", "data/recipes.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" skips the browser's own cache, which can hand back a copy up to 10 minutes old.
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
@@ -15,7 +16,9 @@ self.addEventListener("fetch", e => {
   const own = url.origin === location.origin;
   // Pages, code and the weekly recipe file: network first so updates arrive, cache when offline.
   if (own && (req.mode === "navigate" || /\.(js|json|html)$/.test(url.pathname) || url.pathname.endsWith("/"))) {
-    e.respondWith(fetch(req).then(res => {
+    // "no-cache" asks the server every time, so a new version is never hidden behind an old copy.
+    const fresh = req.mode === "navigate" ? fetch(req.url, { cache: "no-cache", credentials: "same-origin" }) : fetch(req, { cache: "no-cache" });
+    e.respondWith(fresh.then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req.mode === "navigate" ? "index.html" : req, copy)); }
       return res;
     }).catch(() => caches.match(req.mode === "navigate" ? "index.html" : req, { ignoreSearch: true })));
