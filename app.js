@@ -1,10 +1,11 @@
 import { CATEGORIES, NUTRIENT_LABELS, buildShoppingList, categorise, parseIngredient } from "./lib/ingredients.js";
 import { CloudStore, LocalStore, keyOf } from "./lib/sync.js";
+import { CUISINES, DIETS, MEALS, classify, cuisineInfo } from "./lib/classify.js";
 
 // ---------- device settings ----------
 const SETTINGS_KEY = "mm-settings";
 const settings = Object.assign(
-  { mode: "local", db: "", code: "", me: "a", turn: "a", yesDir: "left", deckFilter: "all", onboarded: false },
+  { mode: "local", db: "", code: "", me: "a", turn: "a", yesDir: "left", deckMeal: "all", deckDiet: "all", deckCuisine: "all", onboarded: false },
   safeRead(SETTINGS_KEY, {}),
 );
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch {} }
@@ -19,7 +20,7 @@ function makeStore() {
 let library = { recipes: [], updatedAt: null };
 const byId = new Map();
 const WEEK = 7 * 864e5;
-const isNew = r => r.addedAt && Date.now() - new Date(r.addedAt).getTime() < WEEK && !r.id.startsWith("house-");
+const isNew = r => r.addedAt && Date.now() - new Date(r.addedAt).getTime() < WEEK;
 
 async function loadRecipes() {
   try {
@@ -28,9 +29,25 @@ async function loadRecipes() {
   } catch {
     toast("Couldn't load the recipe library. Check your connection.");
   }
+  // Only recipes with a photo are shown. Older copies of the file may lack categories, so fill them in.
+  library.recipes = (library.recipes || []).filter(r => r.image).map(r => (r.meals && r.diet && r.cuisine ? r : { ...r, ...classify(r, r.hints || {}) }));
   byId.clear();
   for (const r of library.recipes) byId.set(keyOf(r.id), r);
 }
+
+// Photos that fail to load take the recipe out of the deck and library for this session.
+const brokenPics = new Set();
+let brokenTimer = 0;
+window.mmPicFailed = img => {
+  const rid = img.dataset.rid;
+  img.outerHTML = `<div class="placeholder">🍽️</div>`;
+  // Offline, every photo fails: that's not the recipe's fault, so keep it.
+  if (!rid || brokenPics.has(rid) || !navigator.onLine) return;
+  brokenPics.add(rid);
+  clearTimeout(brokenTimer);
+  brokenTimer = setTimeout(() => { if (!dragging && tab !== "meals" && tab !== "shop") render(); }, 400);
+};
+const showable = r => !brokenPics.has(keyOf(r.id));
 
 // ---------- household helpers ----------
 const me = () => (store.kind === "local" ? settings.turn : settings.me);
@@ -56,16 +73,54 @@ const $ = (sel, el = document) => el.querySelector(sel);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const fmtTime = m => (!m ? "" : m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60}` : ""}`);
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
-const isVeggie = r => (r.tags || []).includes("vegetarian") || (r.tags || []).includes("vegan");
+const isVeggie = r => r.diet === "vegan" || r.diet === "veggie";
 const isQuick = r => r.totalTime && r.totalTime <= 30;
+const dietInfo = id => DIETS.find(d => d.id === id);
+const mealInfo = id => MEALS.find(m => m.id === id);
 
 function pic(r, cls = "") {
-  if (r.image) return `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${cls}" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>🍽️</div>'">`;
-  return `<div class="placeholder alt${hash(r.id) % 4}">${esc(r.emoji || "🍽️")}</div>`;
+  if (r.image) return `<img src="${esc(r.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" class="${cls}" data-rid="${esc(keyOf(r.id))}" onerror="mmPicFailed(this)">`;
+  return `<div class="placeholder alt${hash(r.id) % 4}">🍽️</div>`;
 }
 function sourceLine(r) {
-  const s = r.source === "Meal Match kitchen" ? "Meal Match kitchen" : r.source;
-  return r.author && !s.includes(r.author) ? `${esc(r.author.replace(/^By /i, ""))} · ${esc(s)}` : esc(s);
+  return r.author && !r.source.includes(r.author) ? `${esc(r.author.replace(/^By /i, ""))} · ${esc(r.source)}` : esc(r.source);
+}
+
+// ---------- categories ----------
+// f = { meal, diet, cuisine }, each "all" or an id. "Veggie" includes vegan dishes, since they suit vegetarians too.
+function fitsCategory(r, f, skip = "") {
+  if (skip !== "meal" && f.meal !== "all" && !(r.meals || []).includes(f.meal)) return false;
+  if (skip !== "diet" && f.diet !== "all" && !(r.diet === f.diet || (f.diet === "veggie" && r.diet === "vegan"))) return false;
+  if (skip !== "cuisine" && f.cuisine !== "all" && r.cuisine !== f.cuisine) return false;
+  return true;
+}
+
+// Three rows of chips: meal, diet, then cuisines that actually have recipes for the chosen meal and diet.
+function categoryChips(f, pool) {
+  const n = (key, val) => pool.filter(r => fitsCategory(r, { ...f, [key]: val }, "")).length;
+  const chip = (key, id, label, count) => `<button class="chip" data-cat-key="${key}" data-cat-val="${esc(id)}" aria-pressed="${f[key] === id}">${label}${count != null ? ` <span class="n">${count}</span>` : ""}</button>`;
+  const meals = [chip("meal", "all", "All meals"), ...MEALS.map(m => chip("meal", m.id, `${m.icon} ${m.label}`, n("meal", m.id)))].join("");
+  const diets = [chip("diet", "all", "All diets"), ...DIETS.map(d => chip("diet", d.id, `${d.icon} ${d.label}`, n("diet", d.id)))].join("");
+  const cuisineCounts = new Map();
+  for (const r of pool) if (fitsCategory(r, f, "cuisine")) cuisineCounts.set(r.cuisine, (cuisineCounts.get(r.cuisine) || 0) + 1);
+  const order = [...CUISINES.map(c => c.id), "Other"];
+  const cuisines = [chip("cuisine", "all", "🌍 All cuisines"), ...order.filter(id => cuisineCounts.get(id) || f.cuisine === id)
+    .map(id => chip("cuisine", id, `${cuisineInfo(id).icon} ${id === "Other" ? "Other" : id}`, cuisineCounts.get(id) || 0))].join("");
+  return `<div class="chips" role="group" aria-label="Meal">${meals}</div><div class="chips" role="group" aria-label="Diet">${diets}</div><div class="chips" role="group" aria-label="Cuisine">${cuisines}</div>`;
+}
+function wireCategoryChips(view, f, onChange) {
+  view.querySelectorAll("[data-cat-key]").forEach(b => b.addEventListener("click", () => {
+    f[b.dataset.catKey] = b.dataset.catVal;
+    onChange();
+  }));
+}
+function categoryTags(r) {
+  const d = dietInfo(r.diet), c = cuisineInfo(r.cuisine);
+  return [
+    ...(r.meals || []).map(m => `<span class="tag">${mealInfo(m)?.icon || ""} ${mealInfo(m)?.label || m}</span>`),
+    d ? `<span class="tag">${d.icon} ${d.label}</span>` : "",
+    r.cuisine && r.cuisine !== "Other" ? `<span class="tag">${c.icon} ${esc(r.cuisine)}</span>` : "",
+  ].join("");
 }
 
 function toast(msg, ms = 2600) {
@@ -115,19 +170,23 @@ function renderStatus() {
 let dragging = false;
 let lastVote = null;
 
+const deckFilter = () => ({ meal: settings.deckMeal, diet: settings.deckDiet, cuisine: settings.deckCuisine });
+const deckFilterOn = () => settings.deckMeal !== "all" || settings.deckDiet !== "all" || settings.deckCuisine !== "all";
+
+// Recipes this person hasn't swiped on yet (before the meal/diet/cuisine filter).
+function unswiped() {
+  const my = me(), votes = store.get("votes") || {};
+  return library.recipes.filter(r => showable(r) && votes[keyOf(r.id)]?.[my] == null);
+}
+
 function deck() {
   const my = me(), other = partnerOf(my);
   const votes = store.get("votes") || {};
   const history = store.get("history") || {};
   const week = Math.floor(Date.now() / WEEK);
-  return library.recipes
-    .filter(r => {
-      const v = votes[keyOf(r.id)];
-      if (v && v[my] != null) return false;
-      if (settings.deckFilter === "veggie" && !isVeggie(r)) return false;
-      if (settings.deckFilter === "quick" && !isQuick(r)) return false;
-      return true;
-    })
+  const f = deckFilter();
+  return unswiped()
+    .filter(r => fitsCategory(r, f))
     .map(r => {
       const rid = keyOf(r.id), v = votes[rid] || {};
       // Ones your partner already liked come first, then this week's new recipes, then a weekly shuffle.
@@ -147,8 +206,8 @@ function renderSwipe() {
   const whoPill = store.kind === "local"
     ? `<button class="pill" id="switch-turn" aria-label="Switch who is swiping"><span class="avatar ${my}">${esc(initial(my))}</span>${esc(nameOf(my))} is swiping <span class="muted">⇄</span></button>`
     : `<div class="pill"><span class="avatar ${my}">${esc(initial(my))}</span>${esc(nameOf(my))}</div>`;
-  const filters = [["all", "All"], ["veggie", "🌱 Veggie"], ["quick", "⚡ ≤30 min"]]
-    .map(([k, l]) => `<button class="chip" data-filter="${k}" aria-pressed="${settings.deckFilter === k}">${l}</button>`).join("");
+  const f = deckFilter();
+  const filters = categoryChips(f, unswiped());
 
   let body;
   if (!library.recipes.length) {
@@ -156,7 +215,7 @@ function renderSwipe() {
   } else if (!cards.length) {
     body = `<div class="empty"><div class="big">🎉</div><h3>You've seen everything</h3>
       <p class="muted">New recipes arrive every week.${store.kind === "local" ? ` Pass the phone to ${esc(nameOf(partnerOf(my)))}!` : ""}</p>
-      ${settings.deckFilter !== "all" ? `<button class="btn secondary" data-filter="all">Show all recipes</button>` : ""}</div>`;
+      ${deckFilterOn() ? `<button class="btn secondary" id="clear-deck-filter">Show all meals, diets &amp; cuisines</button>` : ""}</div>`;
   } else {
     const top = cards.slice(0, 3).reverse();
     body = `<div class="deck-wrap" id="deck">${top.map((r, i) => cardHtml(r, top.length - 1 - i)).join("")}</div>
@@ -168,13 +227,19 @@ function renderSwipe() {
       <p class="hint muted">Swipe <b>${yesLeft ? "left" : "right"}</b> for yes, <b>${yesLeft ? "right" : "left"}</b> for no. Tap a card for the full recipe.</p>`;
   }
   view.innerHTML = `<div class="who">${whoPill}<span class="small muted">${cards.length} to go</span></div>
-    <div class="chips">${filters}</div>${body}`;
+    <div class="filters">${filters}</div>${body}`;
 
   $("#switch-turn", view)?.addEventListener("click", () => {
     settings.turn = partnerOf(settings.turn); saveSettings(); lastVote = null; render();
     toast(`Over to ${nameOf(settings.turn)} 👋`);
   });
-  view.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => { settings.deckFilter = b.dataset.filter; saveSettings(); renderSwipe(); }));
+  wireCategoryChips(view, f, () => {
+    Object.assign(settings, { deckMeal: f.meal, deckDiet: f.diet, deckCuisine: f.cuisine });
+    // A cuisine with nothing left after changing meal or diet would leave an empty deck, so drop it.
+    if (settings.deckCuisine !== "all" && !unswiped().some(r => fitsCategory(r, deckFilter()))) settings.deckCuisine = "all";
+    saveSettings(); lastVote = null; renderSwipe();
+  });
+  $("#clear-deck-filter", view)?.addEventListener("click", () => { Object.assign(settings, { deckMeal: "all", deckDiet: "all", deckCuisine: "all" }); saveSettings(); renderSwipe(); });
   $("#yes-btn", view)?.addEventListener("click", () => flingTop(true));
   $("#no-btn", view)?.addEventListener("click", () => flingTop(false));
   $("#undo", view)?.addEventListener("click", undo);
@@ -192,8 +257,7 @@ function cardHtml(r, depth) {
   const tags = [
     isNew(r) ? `<span class="tag new">New this week</span>` : "",
     n ? `<span class="tag">${n.kcal} kcal</span>` : "",
-    n ? `<span class="tag">${Math.round(n.protein)}g protein</span>` : "",
-    isVeggie(r) ? `<span class="tag">🌱 Veggie</span>` : "",
+    categoryTags(r),
   ].join("");
   // Stamps sit on the side the card is moving away from, like a label being revealed.
   return `<article class="card ${depth === 1 ? "behind" : depth === 2 ? "behind2" : ""}" data-depth="${depth}" data-id="${esc(keyOf(r.id))}">
@@ -493,9 +557,10 @@ async function shareList(items) {
 
 // ---------- recipe library ----------
 let libQuery = "", libFilter = "all", libLimit = 40;
+const libCat = { meal: "all", diet: "all", cuisine: "all" };
 const LIB_FILTERS = [
-  ["all", "All"], ["new", "🆕 New this week"], ["liked", "♥ I liked"], ["BBC Good Food", "BBC Good Food"], ["The Guardian", "The Guardian"],
-  ["ottolenghi", "Ottolenghi"], ["Meal Match kitchen", "Our kitchen"], ["veggie", "🌱 Veggie"], ["quick", "⚡ Quick"], ["light", "🥗 Under 500 kcal"],
+  ["all", "Any"], ["new", "🆕 New this week"], ["liked", "♥ I liked"], ["quick", "⚡ Quick"], ["light", "🥗 Under 500 kcal"],
+  ["BBC Good Food", "BBC Good Food"], ["The Guardian", "The Guardian"], ["ottolenghi", "Ottolenghi"],
 ];
 
 function renderRecipes() {
@@ -503,28 +568,31 @@ function renderRecipes() {
   const focused = document.activeElement?.id === "lib-search";
   const my = me();
   const q = libQuery.toLowerCase().trim();
-  const list = library.recipes.filter(r => {
+  // The search box and the "Any / New / Quick…" row narrow the pool; the category chips count within it.
+  const pool = library.recipes.filter(r => {
+    if (!showable(r)) return false;
     if (libFilter === "new" && !isNew(r)) return false;
     if (libFilter === "liked" && !isYes(votesFor(keyOf(r.id))[my])) return false;
-    if (libFilter === "veggie" && !isVeggie(r)) return false;
     if (libFilter === "quick" && !isQuick(r)) return false;
     if (libFilter === "light" && !(r.nutrition && r.nutrition.kcal < 500)) return false;
     if (libFilter === "ottolenghi" && !/ottolenghi/i.test(r.source + " " + r.author)) return false;
-    if (["BBC Good Food", "The Guardian", "Meal Match kitchen"].includes(libFilter) && r.source !== libFilter) return false;
-    if (q && !`${r.title} ${r.description} ${r.ingredients.join(" ")} ${r.author} ${(r.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
+    if (["BBC Good Food", "The Guardian"].includes(libFilter) && r.source !== libFilter) return false;
+    if (q && !`${r.title} ${r.description} ${r.ingredients.join(" ")} ${r.author} ${r.cuisine} ${r.diet} ${(r.meals || []).join(" ")} ${(r.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
     return true;
   });
+  const list = pool.filter(r => fitsCategory(r, libCat));
   const newCount = library.recipes.filter(isNew).length;
   const updated = library.updatedAt ? new Date(library.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
   const plan = new Set(planIds());
   view.innerHTML = `<div class="search"><input class="input" id="lib-search" type="search" placeholder="Search recipes or ingredients" value="${esc(libQuery)}"></div>
-    <div class="chips">${LIB_FILTERS.map(([k, l]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${libFilter === k}">${l}</button>`).join("")}</div>
+    <div class="filters">${categoryChips(libCat, pool)}
+    <div class="chips">${LIB_FILTERS.map(([k, l]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${libFilter === k}">${l}</button>`).join("")}</div></div>
     ${newCount && libFilter === "all" && !q ? `<div class="banner"><span style="font-size:22px">🆕</span><div><b>${newCount} new recipe${newCount === 1 ? "" : "s"} this week</b><br>They're at the front of your swipe deck.</div></div>` : ""}
     <p class="small muted" style="margin:0 0 10px">${list.length} recipe${list.length === 1 ? "" : "s"}${updated ? ` · library updated ${updated}` : ""}</p>
     <div class="grid">${list.slice(0, libLimit).map(r => {
       const rid = keyOf(r.id);
       return `<button class="rcard" data-id="${esc(rid)}"><div class="pic">${pic(r)}${isNew(r) ? `<span class="tag new">New</span>` : ""}${plan.has(rid) ? `<span class="heart">📅 Planned</span>` : ""}</div>
-        <div class="t">${esc(r.title)}</div><div class="s">${esc(r.source === "Meal Match kitchen" ? "Our kitchen" : r.source)}${r.nutrition ? ` · ${r.nutrition.kcal} kcal` : ""}${r.totalTime ? ` · ${fmtTime(r.totalTime)}` : ""}</div></button>`;
+        <div class="t">${esc(r.title)}</div><div class="s">${dietInfo(r.diet)?.icon || ""} ${r.cuisine && r.cuisine !== "Other" ? `${esc(r.cuisine)} · ` : ""}${r.nutrition ? `${r.nutrition.kcal} kcal` : ""}${r.totalTime ? ` · ${fmtTime(r.totalTime)}` : ""}</div></button>`;
     }).join("")}</div>
     ${list.length > libLimit ? `<button class="btn secondary more" id="lib-more">Show more</button>` : ""}
     ${!list.length ? `<div class="empty"><div class="big">🔎</div><h3>No recipes found</h3><p class="muted">Try a different search or filter.</p></div>` : ""}`;
@@ -533,6 +601,7 @@ function renderRecipes() {
   if (focused) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
   search.addEventListener("input", () => { libQuery = search.value; libLimit = 40; renderRecipes(); });
   view.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => { libFilter = b.dataset.f; libLimit = 40; renderRecipes(); }));
+  wireCategoryChips(view, libCat, () => { libLimit = 40; renderRecipes(); });
   view.querySelectorAll(".rcard").forEach(c => c.addEventListener("click", () => openRecipe(c.dataset.id)));
   $("#lib-more", view)?.addEventListener("click", () => { libLimit += 40; renderRecipes(); });
 }
@@ -563,7 +632,8 @@ function openRecipe(rid) {
     <div class="hero">${pic(r)}</div>
     <div class="pad">
       <h2 class="rtitle">${esc(r.title)}</h2>
-      <div class="facts"><span>${sourceLine(r)}</span>${r.totalTime ? `<span>⏱ ${fmtTime(r.totalTime)}</span>` : ""}<span>👥 Serves ${r.servings}</span>${isVeggie(r) ? "<span>🌱 Vegetarian</span>" : ""}</div>
+      <div class="facts"><span>${sourceLine(r)}</span>${r.totalTime ? `<span>⏱ ${fmtTime(r.totalTime)}</span>` : ""}<span>👥 Serves ${r.servings}</span></div>
+      <div class="cat-tags">${categoryTags(r)}</div>
       ${r.description ? `<p style="margin:0">${esc(r.description)}</p>` : ""}
       ${nutritionHtml(r)}
       <h3>Ingredients</h3>
@@ -630,7 +700,7 @@ function openSettings() {
     <div id="mode-panel">${cloud ? cloudPanel() : `<p class="small muted">Take turns: tap the name at the top of the Swipe screen to switch who's swiping. Everything is saved on this phone.</p>`}</div>
 
     <div class="card-box"><h3>Recipe library</h3>
-      <p class="small muted" style="margin:0">${library.recipes.length} recipes${library.updatedAt ? `, last updated ${new Date(library.updatedAt).toLocaleDateString()}` : ""}. New recipes from BBC Good Food, The Guardian and Ottolenghi are added every week.</p></div>
+      <p class="small muted" style="margin:0">${library.recipes.length} recipes${library.updatedAt ? `, last updated ${new Date(library.updatedAt).toLocaleDateString()}` : ""}. New breakfast, lunch and dinner recipes from BBC Good Food, The Guardian and Ottolenghi are added every week. Every recipe has a photo.</p></div>
 
     <div class="card-box"><h3>Start over</h3>
       <button class="btn secondary block" id="reset-mine">Reset ${esc(nameOf(me()))}'s swipes</button>
@@ -780,7 +850,7 @@ function onboarding() {
   openSheet(`<div class="pad" style="padding-bottom:10px">
     <div style="font-size:48px;text-align:center;margin-top:6px">🍽️💞</div>
     <h2 style="font-size:28px;text-align:center;margin:6px 0">Welcome to Meal Match</h2>
-    <p class="muted" style="text-align:center;margin-top:0">Each of you swipes on dinners. When you both say yes, it goes on the meal list and the shopping list writes itself.</p>
+    <p class="muted" style="text-align:center;margin-top:0">Each of you swipes on meals. When you both say yes, it goes on the meal list and the shopping list writes itself.</p>
     <label class="field" for="ob-a">Your name</label><input class="input" id="ob-a" placeholder="e.g. Sam" autocomplete="given-name">
     <label class="field" for="ob-b">Your partner's name</label><input class="input" id="ob-b" placeholder="e.g. Alex">
     <button class="btn block" id="ob-local" style="margin-top:16px">Start on this phone</button>

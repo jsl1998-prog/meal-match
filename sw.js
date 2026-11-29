@@ -1,6 +1,6 @@
 /* Meal Match offline support. Bump VERSION when you change the app files so phones pick up the update. */
-const VERSION = "meal-match-v2";
-const SHELL = ["./", "index.html", "app.js", "lib/ingredients.js", "lib/sync.js", "data/recipes.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+const VERSION = "meal-match-v3";
+const SHELL = ["./", "index.html", "app.js", "lib/ingredients.js", "lib/classify.js", "lib/sync.js", "data/recipes.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

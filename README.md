@@ -1,11 +1,11 @@
 # Meal Match 🍽️💞
 
-A meal planner for two. You each swipe on dinners. When you **both** say yes, the meal goes on your meal list, and the shopping list builds itself, sorted into **Fruit & veg, Meat & fish, Stored (cupboard & fridge) and Frozen**.
+A meal planner for two. You each swipe on breakfasts, lunches and dinners. When you **both** say yes, the meal goes on your meal list, and the shopping list builds itself, sorted into **Fruit & veg, Meat & fish, Stored (cupboard & fridge) and Frozen**.
 
-- **Swipe:** left = yes by default, as asked. You can flip this in ⚙️ Settings. Use ↩︎ to undo. Recipes your partner already liked come first, then the week's new ones.
+- **Swipe:** left = yes by default, as asked. You can flip this in ⚙️ Settings. Use ↩︎ to undo. Recipes your partner already liked come first, then the week's new ones. Pick what to swipe on with the chips at the top: **Breakfast / Lunch / Dinner**, **Vegan / Veggie / Fish / Meat** (Veggie includes vegan dishes) and a cuisine such as **Italian, Mediterranean, Greek, Spanish, French, Middle Eastern, North African, Indian, Chinese, Japanese, Korean, Thai, Vietnamese, South East Asian, Mexican, American, British or Caribbean**.
 - **Meal list:** your matches, plus anything you add from the library. You can change servings per meal (the shopping amounts scale with it), tick meals off as cooked and "Finish week" to start fresh.
 - **Shopping list:** amounts are merged across recipes (e.g. 2 onions + 1 onion = 3). Tick items off, add extras (they're sorted into a section automatically), move items between sections with ⇅, and share or copy the list.
-- **Recipes:** search and filter (new this week, BBC Good Food, The Guardian, Ottolenghi, veggie, quick, under 500 kcal). Every recipe shows nutrition per serving: calories, protein, carbs, fat, saturates, fibre, sugars and salt.
+- **Recipes:** browse by meal, diet and cuisine (each chip shows how many recipes it has), search, and filter by new this week, quick, under 500 kcal or source. Every recipe has a photo. Every recipe shows nutrition per serving: calories, protein, carbs, fat, saturates, fibre, sugars and salt.
 - Installs to your home screen and works offline.
 
 ## Swiping together
@@ -19,10 +19,11 @@ A meal planner for two. You each swipe on dinners. When you **both** say yes, th
 
 1. finds new recipes on **BBC Good Food** collection pages, in **The Guardian** (public RSS feeds, including Yotam Ottolenghi's column) and on **ottolenghi.co.uk**,
 2. reads each page's schema.org Recipe data (or the ingredient lines in Guardian articles),
-3. uses the publisher's nutrition figures where the page gives them (BBC Good Food does), and otherwise estimates them from the ingredients using the built-in table in `lib/ingredients.js`,
-4. adds up to 8 new recipes per source to `data/recipes.json` and commits the file.
+3. sorts each recipe into breakfast / lunch / dinner, vegan / veggie / fish / meat and a cuisine (`lib/classify.js`), and skips desserts, drinks, baking, sauces and anything without a photo that loads,
+4. uses the publisher's nutrition figures where the page gives them (BBC Good Food does), and otherwise estimates them from the ingredients using the built-in table in `lib/ingredients.js`,
+5. adds up to 15 new recipes per source to `data/recipes.json` and commits the file. To fetch more in one go, press **Run workflow** and change "How many new recipes to fetch per site".
 
-The app stores titles, ingredients, timings, nutrition and a link. The method stays on the publisher's site behind a "Read the recipe on …" button, which keeps the published file clear of their copyrighted text. The 24 starter recipes ("Our kitchen") were written for this app and include full methods.
+The app stores titles, ingredients, timings, nutrition, the photo address and a link. The method stays on the publisher's site behind a "Read the recipe on …" button, which keeps the published file clear of their copyrighted text.
 
 All three sources are free to read, and no accounts, API keys or repository secrets are needed.
 
@@ -32,6 +33,6 @@ Serve this folder over HTTPS. Turn on GitHub Pages (Settings → Pages → Deplo
 
 - `npm test`: parser, shopping list and scraper checks
 - `npm run update-recipes`: fetch new recipes now
-- `npm run build-offline`: rebuild only the starter recipes
+- `npm run build-offline`: re-sort the recipes already in the library without fetching anything
 
 After changing app files, bump `VERSION` in `sw.js` so installed copies update. The weekly workflow does this for you.

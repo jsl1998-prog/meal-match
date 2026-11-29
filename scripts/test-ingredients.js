@@ -2,7 +2,8 @@
 // Run with: node scripts/test-ingredients.js
 import assert from "node:assert/strict";
 import { buildShoppingList, estimateNutrition, fromSchemaNutrition, parseIngredient } from "../lib/ingredients.js";
-import { extractFeedLinks, extractLinks, findRecipeJsonLd, finishRecipe, ingredientsFromArticle, isoMinutes, servingsFrom, SOURCES } from "./update-recipes.js";
+import { classify } from "../lib/classify.js";
+import { extractFeedLinks, extractLinks, findRecipeJsonLd, finishRecipe, ingredientsFromArticle, isoMinutes, recheck, servingsFrom, SOURCES } from "./update-recipes.js";
 
 let passed = 0;
 const test = (name, fn) => { fn(); passed++; console.log("ok  " + name); };
@@ -60,10 +61,13 @@ test("extracts a schema.org recipe from a page", () => {
   assert.equal(servingsFrom(ld.recipeYield), 4);
   assert.equal(isoMinutes(ld.totalTime), 45);
   assert.equal(isoMinutes("PT1H10M"), 70);
-  const r = finishRecipe(SOURCES[0], { url: "https://www.bbcgoodfood.com/recipes/smoky-chickpea-stew", urlSlug: "smoky-chickpea-stew", title: ld.name, servings: 4, ingredients: ld.recipeIngredient, nutrition: ld.nutrition });
+  const base = { url: "https://www.bbcgoodfood.com/recipes/smoky-chickpea-stew", urlSlug: "smoky-chickpea-stew", title: ld.name, servings: 4, ingredients: ld.recipeIngredient, nutrition: ld.nutrition };
+  const r = finishRecipe(SOURCES[0], { ...base, image: ld.image.url, hints: { meal: "dinner" } });
   assert.equal(r.id, "bbc-smoky-chickpea-stew");
   assert.equal(r.nutritionSource, "BBC Good Food");
-  assert.ok(r.tags.includes("vegetarian"));
+  assert.equal(r.diet, "vegan");
+  assert.deepEqual(r.meals, ["dinner"]);
+  assert.equal(finishRecipe(SOURCES[0], base), null, "no picture, not used");
 });
 
 test("pulls ingredient lines out of a Guardian-style article", () => {
@@ -82,6 +86,43 @@ test("finds recipe links on listing pages and feeds", () => {
   assert.deepEqual(extractLinks(html, "https://www.bbcgoodfood.com/recipes/collection/easy", SOURCES[0].link), ["https://www.bbcgoodfood.com/recipes/chicken-tikka", "https://www.bbcgoodfood.com/recipes/dal"]);
   const rss = `<rss><channel><item><title>A</title><link>https://www.theguardian.com/food/2026/nov/21/yotam-ottolenghi-winter-recipes</link></item></channel></rss>`;
   assert.deepEqual(extractFeedLinks(rss, SOURCES[1].link), ["https://www.theguardian.com/food/2026/nov/21/yotam-ottolenghi-winter-recipes"]);
+  const atom = `<feed><entry><title>B</title><link rel="alternate" href="https://ottolenghi.co.uk/blogs/recipes/roasted-squash"/></entry></feed>`;
+  assert.deepEqual(extractFeedLinks(atom, SOURCES[2].link), ["https://ottolenghi.co.uk/blogs/recipes/roasted-squash"]);
+  assert.deepEqual(extractLinks(`<a href="/recipes/lamb-kofta">k</a>`, "https://www.ottolenghi.co.uk/recipes", SOURCES[2].link), ["https://www.ottolenghi.co.uk/recipes/lamb-kofta"]);
+});
+
+test("sorts recipes by meal, diet and cuisine", () => {
+  const cases = [
+    ["Chinese chicken curry", ["4 chicken breasts", "1 onion", "2 tsp curry powder", "soy sauce", "300ml chicken stock"], { diet: "meat", cuisine: "Chinese", meal: "dinner" }],
+    ["Kale saag paneer", ["300g paneer", "500g kale ribs removed", "2 tbsp ghee", "1 onion", "1 tsp cumin seeds", "garam masala"], { diet: "veggie", cuisine: "Indian" }],
+    ["Red lentil & coconut dal", ["300g red lentils", "400ml coconut milk", "1 onion", "2 tsp turmeric", "vegetable stock"], { diet: "vegan", cuisine: "Indian" }],
+    ["Miso salmon with sesame greens", ["2 salmon fillets", "1 tbsp white miso", "1 tbsp mirin", "pak choi", "rice"], { diet: "fish", cuisine: "Japanese" }],
+    ["Creamy courgette lasagne", ["9 lasagne sheets", "2 courgettes", "250g ricotta", "parmesan", "basil"], { diet: "veggie", cuisine: "Italian", meal: "dinner" }],
+    ["Overnight oats with berries", ["50g rolled oats", "100ml oat milk", "1 tbsp maple syrup", "berries"], { diet: "vegan", meal: "breakfast" }],
+    ["Greek salad with grilled halloumi", ["1 cucumber", "4 tomatoes", "200g halloumi", "kalamata olives", "red onion"], { cuisine: "Greek", meal: "lunch" }],
+    ["Smoky bean tacos", ["8 corn tortillas", "2 x 400g cans black beans", "1 tsp chipotle paste", "1 avocado", "1 lime", "vegan mayo"], { diet: "vegan", cuisine: "Mexican" }],
+    ["Roasted vegetable & olive traybake", ["2 courgettes", "1 aubergine", "2 red peppers", "kalamata olives", "capers", "olive oil", "oregano"], { cuisine: "Mediterranean" }],
+  ];
+  for (const [title, ingredients, want] of cases) {
+    const c = classify({ title, ingredients });
+    assert.equal(c.course, "main", title);
+    if (want.diet) assert.equal(c.diet, want.diet, title);
+    if (want.cuisine) assert.equal(c.cuisine, want.cuisine, title);
+    if (want.meal) assert.ok(c.meals.includes(want.meal), `${title}: ${c.meals}`);
+  }
+});
+
+test("leaves out desserts, drinks, baking and sauces", () => {
+  const out = [
+    ["Spiced plum and marzipan tart with creme fraiche", ["4 plums", "100g marzipan", "50g caster sugar", "puff pastry", "creme fraiche"]],
+    ["Rice pudding with hibiscus-poached pears", ["100g pudding rice", "1 litre milk", "60g caster sugar", "1 vanilla pod", "4 pears"]],
+    ["Bread buns with cheese and apple", ["500g strong white flour", "7g yeast", "100g cheddar", "2 apples", "300ml milk"]],
+    ["Cocktail of the week: Mr Fogg's old fashioned adventurer", ["50ml rum", "10ml syrup", "2 dashes bitters", "orange peel"]],
+    ["Easy tomato sauce", ["2 x 400g cans tomatoes", "2 garlic cloves", "olive oil", "basil"]],
+  ];
+  for (const [title, ingredients] of out) assert.notEqual(classify({ title, ingredients }).course, "main", title);
+  assert.equal(recheck({ title: "Steak & ale pie", image: "", nutrition: { kcal: 500 }, ingredients: ["steak", "ale", "onion", "pastry"] }), null, "no picture");
+  assert.equal(classify({ title: "Steak & ale pie", ingredients: ["800g braising steak", "500ml ale", "1 onion", "puff pastry", "beef stock"] }).course, "main");
 });
 
 console.log(`\n${passed} passed`);

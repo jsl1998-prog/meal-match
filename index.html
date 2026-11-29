@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meal Match</title>
-<meta name="description" content="Swipe on dinners together, get a meal list and a shopping list sorted by aisle.">
+<meta name="description" content="Swipe on breakfasts, lunches and dinners together, get a meal list and a shopping list sorted by aisle.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fbf6ef" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16110e" media="(prefers-color-scheme: dark)">
@@ -60,6 +60,11 @@ nav.tabs button[aria-selected="true"] .ico { filter: none; opacity: 1; }
 .chips::-webkit-scrollbar { display: none; }
 .chip { flex: none; border: 1px solid var(--line); background: var(--surface); padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.chip .n { font-weight: 500; opacity: .7; margin-left: 2px; }
+.filters { margin-bottom: 6px; }
+.filters .chips { padding-bottom: 6px; }
+.cat-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 12px; }
+.cat-tags .tag { background: var(--surface-2); color: var(--ink); backdrop-filter: none; }
 
 .btn { border: 0; border-radius: 14px; padding: 12px 16px; font-weight: 700; background: var(--accent); color: var(--accent-ink); display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .btn.secondary { background: var(--surface-2); color: var(--ink); }
@@ -76,7 +81,7 @@ nav.tabs button[aria-selected="true"] .ico { filter: none; opacity: 1; }
 .who .pill { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 6px 12px 6px 6px; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; }
 .avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; background: var(--accent); flex: none; }
 .avatar.b { background: #5b7fd6; }
-.deck-wrap { position: relative; height: clamp(320px, calc(100vh - 340px), 560px); height: clamp(320px, calc(100dvh - 340px - var(--safe-top) - var(--safe-bottom)), 560px); margin-top: 4px; }
+.deck-wrap { position: relative; height: clamp(300px, calc(100vh - 440px), 560px); height: clamp(300px, calc(100dvh - 440px - var(--safe-top) - var(--safe-bottom)), 560px); margin-top: 4px; }
 .card { position: absolute; inset: 0; border-radius: 24px; overflow: hidden; background: var(--surface-2); box-shadow: var(--shadow); touch-action: none; user-select: none; -webkit-user-select: none; will-change: transform; }
 .card.behind { transform: scale(.95) translateY(14px); filter: brightness(.96); }
 .card.behind2 { transform: scale(.9) translateY(28px); filter: brightness(.92); }
