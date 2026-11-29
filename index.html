@@ -133,6 +133,8 @@ nav.tabs button[aria-selected="true"] .ico { filter: none; opacity: 1; }
 .meal .side { display: flex; flex-direction: column; gap: 6px; }
 .mini { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); font-size: 16px; display: grid; place-items: center; }
 .mini.on { background: var(--yes); border-color: var(--yes); color: #fff; }
+.mini.basket { filter: grayscale(1); opacity: .55; }
+.mini.basket.on { filter: none; opacity: 1; background: color-mix(in srgb, var(--accent) 16%, var(--surface)); border-color: var(--accent); }
 
 .shop-cat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
 .shop-cat > h3 { font: 700 15px Inter, sans-serif; padding: 12px 14px; display: flex; align-items: center; gap: 8px; background: var(--surface-2); }
