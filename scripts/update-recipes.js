@@ -43,7 +43,7 @@ const SOURCES = [
       bbc("healthy-dinner-recipes", { meal: "dinner" }), bbc("easy-dinner-recipes", { meal: "dinner" }), bbc("quick-and-healthy-recipes"),
       bbc("family-meal-recipes", { meal: "dinner" }), bbc("vegetarian-dinner-recipes", { meal: "dinner" }), bbc("cheap-eat-recipes", { meal: "dinner" }),
       bbc("breakfast-recipes", { meal: "breakfast" }), bbc("healthy-breakfast-recipes", { meal: "breakfast" }), bbc("brunch-recipes", { meal: "breakfast" }),
-      bbc("lunch-recipes", { meal: "lunch" }), bbc("healthy-lunch-recipes", { meal: "lunch" }), bbc("packed-lunch-recipes", { meal: "lunch" }),
+      bbc("lunch-recipes", { meal: "lunch" }), bbc("healthy-lunch-recipes", { meal: "lunch" }),
       bbc("soup-recipes", { meal: "lunch" }), bbc("salad-recipes", { meal: "lunch" }),
       bbc("vegan-recipes"), bbc("vegan-dinner-recipes", { meal: "dinner" }), bbc("fish-recipes"), bbc("healthy-fish-recipes"),
       bbc("italian-recipes", { cuisineHint: "Italian" }), bbc("mediterranean-recipes", { cuisineHint: "Mediterranean" }), bbc("greek-recipes", { cuisineHint: "Greek" }),
@@ -60,10 +60,10 @@ const SOURCES = [
     name: "olive", prefix: "olive", home: "https://www.olivemagazine.com/recipes/",
     listings: [
       ["https://www.olivemagazine.com/recipes/", {}],
-      ...["best-ever-healthy-dinner-recipes", "quick-dinner-recipes", "midweek-meal-recipes", "best-vegetarian-recipes", "best-ever-vegan-recipes", "best-ever-fish-recipes",
-        "best-ever-breakfast-recipes", "brunch-recipes", "lunch-recipes", "best-ever-salad-recipes", "best-ever-soup-recipes", "italian-recipes", "indian-recipes", "chinese-recipes",
-        "mexican-recipes", "thai-recipes", "middle-eastern-recipes", "japanese-recipes", "korean-recipes", "spanish-recipes", "greek-recipes", "french-recipes"]
-        .map(c => [`https://www.olivemagazine.com/recipes/collection/${c}/`, {}]),
+      // Most collection addresses differ from BBC Good Food's; these three exist. The sitemap finds the rest.
+      ["https://www.olivemagazine.com/recipes/collection/best-ever-vegan-recipes/", {}],
+      ["https://www.olivemagazine.com/recipes/collection/brunch-recipes/", { meal: "breakfast" }],
+      ["https://www.olivemagazine.com/recipes/collection/lunch-recipes/", { meal: "lunch" }],
     ],
     sitemapMatch: /recipe/i,
     link: /^https:\/\/www\.olivemagazine\.com\/recipes\/(?!collection\/|recipe-collection\/)[a-z0-9-]+\/[a-z0-9-]+\/?$/,
@@ -72,8 +72,6 @@ const SOURCES = [
     name: "The Happy Foodie", prefix: "happyfoodie", home: "https://thehappyfoodie.co.uk/recipes/",
     listings: [
       ["https://thehappyfoodie.co.uk/recipes/", {}],
-      ...["breakfast", "brunch", "lunch", "dinner", "quick-and-easy", "vegan", "vegetarian", "fish", "italian", "indian", "chinese", "mexican", "thai", "middle-eastern", "japanese", "korean", "mediterranean"]
-        .map(t => [`https://thehappyfoodie.co.uk/tags/${t}/`, {}]),
     ],
     sitemapMatch: /recipe/i,
     link: /^https:\/\/thehappyfoodie\.co\.uk\/recipes\/[a-z0-9-]+\/?$/,
@@ -191,6 +189,7 @@ async function sitemapLinks(src) {
   const origin = new URL(src.home).origin;
   const { sitemaps } = await robotsFor(origin);
   const queue = [...new Set([...sitemaps, ...(src.sitemaps || []), `${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`])];
+  console.log(`  robots.txt lists ${sitemaps.length} sitemap(s)${sitemaps.length ? `: ${sitemaps.slice(0, 4).join("  ")}` : ""}`);
   const seen = new Set(), out = new Set();
   let reads = 0;
   while (queue.length && reads < 12 && out.size < 3000) {
@@ -198,14 +197,17 @@ async function sitemapLinks(src) {
     if (seen.has(url)) continue;
     seen.add(url);
     let xml;
-    try { xml = await fetchXml(url); reads++; } catch (e) { if (sitemaps.includes(url) || (src.sitemaps || []).includes(url)) console.warn(`  sitemap ${url}: ${e.message}`); continue; }
+    try { xml = await fetchXml(url); reads++; } catch (e) { console.warn(`    sitemap ${url}: ${e.message}`); continue; }
     const locs = [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+?)(?:\]\]>)?\s*<\/loc>/g)].map(m => decode(m[1]));
     if (/<sitemapindex/i.test(xml)) {
       // Recipe sitemaps first; skip product, image, news and category sitemaps.
       const kids = locs.filter(l => src.sitemapMatch.test(l));
+      console.log(`    ${url}: index of ${locs.length}, ${kids.length} recipe sitemap(s)`);
       queue.unshift(...kids.sort().reverse());
     } else {
+      const before = out.size;
       for (const l of locs) { const u = l.replace(/[?#].*$/, ""); if (src.link.test(u)) out.add(u); }
+      if (out.size === before && locs.length) console.log(`    ${url}: ${locs.length} pages, none match; e.g. ${locs.slice(0, 3).join("  ")}`);
     }
   }
   return [...out];
@@ -341,7 +343,7 @@ function finishRecipe(src, r) {
   const ingredients = (r.ingredients || []).map(decode).filter(Boolean).slice(0, 40);
   if (ingredients.length < 4 || !r.title) return reject("too few ingredients");
   if (!r.image) return reject("no picture");
-  const title = decode(r.title).replace(/\s*(\| .*|[-–—:]\s*recipes?|recipes?)$/i, "").trim();
+  const title = cleanTitle(r.title);
   const servings = r.servings || 4;
   const publisher = fromSchemaNutrition(r.nutrition);
   const nutrition = publisher || estimateNutrition(ingredients, servings);
@@ -370,6 +372,16 @@ function finishRecipe(src, r) {
     hints,
     addedAt: TODAY,
   };
+}
+
+// "Easy Pan Bagnat Recipe by Tim Hayward" -> "Easy Pan Bagnat"; "José Pizarro's José Pizarro's Arroz" -> "José Pizarro's Arroz".
+function cleanTitle(t) {
+  return decode(t)
+    .replace(/\s*\|.*$/, "")
+    .replace(/\s+[-–—:]?\s*recipes?\b(\s+(by|from|britain's|for)\b.*)?$/i, "")
+    .replace(/\s+recipes?\s+(by|from)\s+.*$/i, "")
+    .replace(/^(.{3,40}?)\s+\1(?=\s)/, "$1")
+    .trim();
 }
 
 function reject(why) { rejected.why = why; return null; }
@@ -477,7 +489,7 @@ function recheck(r) {
   if (!r.image || !r.nutrition?.kcal || (r.ingredients || []).length < 4) return null;
   const c = classify(r, r.hints || {});
   if (c.course !== "main") return null;
-  return { ...r, meals: c.meals, diet: c.diet, cuisine: c.cuisine, tags: cleanTags(r.tags) };
+  return { ...r, title: cleanTitle(r.title), meals: c.meals, diet: c.diet, cuisine: c.cuisine, tags: cleanTags(r.tags) };
 }
 
 // ---------- main ----------

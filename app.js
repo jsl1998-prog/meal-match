@@ -131,11 +131,22 @@ function toast(msg, ms = 2600) {
   setTimeout(() => t.remove(), ms);
 }
 
+// Only touch the page when what it shows has changed. A partner's swipe or a reconnect to the
+// shared database then doesn't rebuild the screen (which made photos flash, like a reload).
+const lastHtml = new WeakMap();
+function setHtml(el, html) {
+  if (lastHtml.get(el) === html && el.childElementCount) return false;
+  el.innerHTML = html;
+  lastHtml.set(el, html);
+  return true;
+}
+
 // ---------- tabs ----------
 let tab = "swipe";
 document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => showTab(b.dataset.tab)));
 function showTab(name) {
   tab = name;
+  try { localStorage.setItem("mm-tab", name); } catch {}
   document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === name)));
   document.querySelectorAll(".view").forEach(v => (v.hidden = v.id !== `view-${name}`));
   $("#page-title").textContent = { swipe: "Meal Match", meals: "Meal list", shop: "Shopping list", recipes: "Recipes" }[name];
@@ -179,6 +190,9 @@ function unswiped() {
   return library.recipes.filter(r => showable(r) && votes[keyOf(r.id)]?.[my] == null);
 }
 
+// The cards on screen stay put until swiped, even if a partner's votes would now rank others higher.
+let onScreen = [];
+
 function deck() {
   const my = me(), other = partnerOf(my);
   const votes = store.get("votes") || {};
@@ -194,8 +208,10 @@ function deck() {
       return { r, score };
     })
     .sort((a, b) => b.score - a.score)
-    .map(x => x.r);
+    .map(x => x.r)
+    .sort((a, b) => pinRank(a) - pinRank(b));
 }
+function pinRank(r) { const i = onScreen.indexOf(keyOf(r.id)); return i < 0 ? onScreen.length : i; }
 
 function renderSwipe() {
   if (dragging) return;
@@ -217,6 +233,7 @@ function renderSwipe() {
       <p class="muted">New recipes arrive every week.${store.kind === "local" ? ` Pass the phone to ${esc(nameOf(partnerOf(my)))}!` : ""}</p>
       ${deckFilterOn() ? `<button class="btn secondary" id="clear-deck-filter">Show all meals, diets &amp; cuisines</button>` : ""}</div>`;
   } else {
+    onScreen = cards.slice(0, 3).map(r => keyOf(r.id));
     const top = cards.slice(0, 3).reverse();
     body = `<div class="deck-wrap" id="deck">${top.map((r, i) => cardHtml(r, top.length - 1 - i)).join("")}</div>
       <div class="actions">
@@ -226,8 +243,8 @@ function renderSwipe() {
       </div>
       <p class="hint muted">Swipe <b>${yesLeft ? "left" : "right"}</b> for yes, <b>${yesLeft ? "right" : "left"}</b> for no. Tap a card for the full recipe.</p>`;
   }
-  view.innerHTML = `<div class="who">${whoPill}<span class="small muted">${cards.length} to go</span></div>
-    <div class="filters">${filters}</div>${body}`;
+  if (!setHtml(view, `<div class="who">${whoPill}<span class="small muted">${cards.length} to go</span></div>
+    <div class="filters">${filters}</div>${body}`)) return;
 
   $("#switch-turn", view)?.addEventListener("click", () => {
     settings.turn = partnerOf(settings.turn); saveSettings(); lastVote = null; render();
@@ -404,16 +421,16 @@ function renderMeals() {
   const ids = planIds();
   const cooked = store.get("cooked") || {};
   if (!ids.length) {
-    view.innerHTML = `<div class="empty"><div class="big">🍽️</div><h3>No meals yet</h3>
+    if (!setHtml(view, `<div class="empty"><div class="big">🍽️</div><h3>No meals yet</h3>
       <p class="muted">When you both swipe yes on a recipe it lands here. You can also add any recipe from the library.</p>
-      <button class="btn" id="go-swipe">Start swiping</button></div>`;
+      <button class="btn" id="go-swipe">Start swiping</button></div>`)) return;
     $("#go-swipe").onclick = () => showTab("swipe");
     return;
   }
   const meals = ids.map(id => byId.get(id));
   const withN = meals.filter(r => r.nutrition);
   const avg = k => (withN.length ? Math.round(withN.reduce((s, r) => s + r.nutrition[k], 0) / withN.length) : "–");
-  view.innerHTML = `<div class="summary">
+  if (!setHtml(view, `<div class="summary">
       <div><b>${ids.length}</b><span>meal${ids.length === 1 ? "" : "s"} planned</span></div>
       <div><b>${avg("kcal")}</b><span>avg kcal / serving</span></div>
       <div><b>${avg("protein")}g</b><span>avg protein</span></div></div>
@@ -429,7 +446,7 @@ function renderMeals() {
     }).join("")}
     <div class="row" style="margin-top:6px"><button class="btn secondary" style="flex:1" id="to-shop">🛒 Shopping list</button>
       <button class="btn ghost" id="finish-week">Finish week</button></div>
-    <p class="small muted">“Finish week” clears this list and the shopping list. Those recipes go back into the deck later, behind ones you haven't tried.</p>`;
+    <p class="small muted">“Finish week” clears this list and the shopping list. Those recipes go back into the deck later, behind ones you haven't tried.</p>`)) return;
 
   view.querySelectorAll(".meal").forEach(row => row.addEventListener("click", e => {
     const act = e.target.closest("[data-act]")?.dataset.act, rid = row.dataset.id;
@@ -489,11 +506,11 @@ function renderShop() {
   const keepInput = $("#extra-input", view)?.value || "";
   const focused = document.activeElement?.id === "extra-input";
   if (!planIds().length && !items.length) {
-    view.innerHTML = `<div class="empty"><div class="big">🛒</div><h3>Nothing to buy yet</h3><p class="muted">Your shopping list builds itself from the meal list.</p></div>`;
+    if (!setHtml(view, `<div class="empty"><div class="big">🛒</div><h3>Nothing to buy yet</h3><p class="muted">Your shopping list builds itself from the meal list.</p></div>`)) return;
     return;
   }
   const left = items.filter(i => !i.checked).length;
-  view.innerHTML = `<div class="row" style="margin-bottom:10px"><span class="muted small">${left} of ${items.length} left · from ${planIds().length} meal${planIds().length === 1 ? "" : "s"}</span><span class="spacer"></span>
+  if (!setHtml(view, `<div class="row" style="margin-bottom:10px"><span class="muted small">${left} of ${items.length} left · from ${planIds().length} meal${planIds().length === 1 ? "" : "s"}</span><span class="spacer"></span>
       <button class="btn ghost small" id="share-list">Share</button><button class="btn ghost small" id="clear-ticked">Clear ticked</button></div>
     <form class="add-row" id="extra-form"><input class="input" id="extra-input" placeholder="Add something else (e.g. milk, loo roll)" autocomplete="off" value="${esc(keepInput)}"><button class="btn" aria-label="Add item">＋</button></form>
     ${CATEGORIES.map(c => {
@@ -506,7 +523,7 @@ function renderShop() {
             <div class="from">${esc(i.sources.join(" · "))}</div></div>
           <button class="move" data-act="move" aria-label="Move ${esc(i.label)} to another section">⇅</button></div>`).join("")}</section>`;
     }).join("")}
-    <p class="small muted">Tap ⇅ to move an item to another section; it stays there next time.</p>`;
+    <p class="small muted">Tap ⇅ to move an item to another section; it stays there next time.</p>`)) return;
 
   if (focused) $("#extra-input", view).focus();
   view.querySelectorAll(".item").forEach(row => row.addEventListener("click", e => {
@@ -585,7 +602,7 @@ function renderRecipes() {
   const newCount = library.recipes.filter(isNew).length;
   const updated = library.updatedAt ? new Date(library.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short" }) : "";
   const plan = new Set(planIds());
-  view.innerHTML = `<div class="search"><input class="input" id="lib-search" type="search" placeholder="Search recipes or ingredients" value="${esc(libQuery)}"></div>
+  if (!setHtml(view, `<div class="search"><input class="input" id="lib-search" type="search" placeholder="Search recipes or ingredients" value="${esc(libQuery)}"></div>
     <div class="filters">${categoryChips(libCat, pool)}
     <div class="chips">${[...LIB_FILTERS, ...sourceFilters()].map(([k, l]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${libFilter === k}">${l}</button>`).join("")}</div></div>
     ${newCount && libFilter === "all" && !q ? `<div class="banner"><span style="font-size:22px">🆕</span><div><b>${newCount} new recipe${newCount === 1 ? "" : "s"} this week</b><br>They're at the front of your swipe deck.</div></div>` : ""}
@@ -596,7 +613,7 @@ function renderRecipes() {
         <div class="t">${esc(r.title)}</div><div class="s">${dietInfo(r.diet)?.icon || ""} ${r.cuisine && r.cuisine !== "Other" ? `${esc(r.cuisine)} · ` : ""}${r.nutrition ? `${r.nutrition.kcal} kcal` : ""}${r.totalTime ? ` · ${fmtTime(r.totalTime)}` : ""}</div></button>`;
     }).join("")}</div>
     ${list.length > libLimit ? `<button class="btn secondary more" id="lib-more">Show more</button>` : ""}
-    ${!list.length ? `<div class="empty"><div class="big">🔎</div><h3>No recipes found</h3><p class="muted">Try a different search or filter.</p></div>` : ""}`;
+    ${!list.length ? `<div class="empty"><div class="big">🔎</div><h3>No recipes found</h3><p class="muted">Try a different search or filter.</p></div>` : ""}`)) return;
 
   const search = $("#lib-search", view);
   if (focused) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
@@ -841,6 +858,8 @@ function switchStore(next) {
 }
 
 function onStoreChange(info) {
+  // Connection status changes only affect the little sync indicator.
+  if (info.status) { renderStatus(); return; }
   if (info.remote) checkNewMatches();
   if (document.querySelector(".sheet.open") && !info.status) { renderBadges(); return; }
   render();
@@ -875,7 +894,9 @@ function onboarding() {
 
 // ---------- start ----------
 store.subscribe(onStoreChange);
-render();
+// Phones often reload a home-screen app when you switch back to it, so reopen on the same tab.
+const savedTab = (() => { try { return localStorage.getItem("mm-tab"); } catch { return null; } })();
+if (["swipe", "meals", "shop", "recipes"].includes(savedTab) && savedTab !== tab) showTab(savedTab); else render();
 await loadRecipes();
 const invite = parseInvite(location.hash);
 if (invite) {
