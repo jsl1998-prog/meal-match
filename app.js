@@ -66,6 +66,9 @@ function planIds() {
   return [...ids.entries()].filter(([rid]) => byId.has(rid)).sort((x, y) => y[1] - x[1]).map(([rid]) => rid);
 }
 const isMatch = rid => { const v = votesFor(rid); return isYes(v.a) && isYes(v.b); };
+// Meals only go on the shopping list once you pick them (🛒 on the meal list).
+const inBasket = rid => !!store.get(`basket/${rid}`);
+const basketIds = () => planIds().filter(inBasket);
 const servingsFor = rid => store.get(`servings/${rid}`) || byId.get(rid)?.servings || 4;
 
 // ---------- utils ----------
@@ -166,7 +169,7 @@ function render() {
 function renderBadges() {
   const n = planIds().length;
   const mb = $("#meals-badge"); mb.hidden = !n; mb.textContent = n;
-  const left = n ? shoppingItems().filter(i => !i.checked).length : 0;
+  const left = shoppingItems().filter(i => !i.checked).length;
   const sb = $("#shop-badge"); sb.hidden = !left; sb.textContent = left;
 }
 
@@ -389,7 +392,7 @@ function celebrate(rid, count = 1) {
     <p class="muted">${esc(nameOf("a"))} and ${esc(nameOf("b"))} both want</p>
     <div class="pics"><div>${pic(r)}</div></div>
     <h3 style="font-size:20px;margin-bottom:6px">${esc(r.title)}</h3>
-    <p class="small muted">Added to your meal list${count > 1 ? ` (plus ${count - 1} more new match${count > 2 ? "es" : ""})` : ""}.</p>
+    <p class="small muted">Added to your meal list${count > 1 ? ` (plus ${count - 1} more new match${count > 2 ? "es" : ""})` : ""}. Tap 🛒 there when you want it on the shopping list.</p>
     <div class="row" style="margin-top:16px"><button class="btn secondary" style="flex:1" data-act="keep">Keep swiping</button><button class="btn" style="flex:1" data-act="list">See meal list</button></div></div>`;
   document.body.append(el);
   confetti();
@@ -430,18 +433,22 @@ function renderMeals() {
   const meals = ids.map(id => byId.get(id));
   const withN = meals.filter(r => r.nutrition);
   const avg = k => (withN.length ? Math.round(withN.reduce((s, r) => s + r.nutrition[k], 0) / withN.length) : "–");
+  const picked = ids.filter(inBasket).length;
   if (!setHtml(view, `<div class="summary">
       <div><b>${ids.length}</b><span>meal${ids.length === 1 ? "" : "s"} planned</span></div>
-      <div><b>${avg("kcal")}</b><span>avg kcal / serving</span></div>
-      <div><b>${avg("protein")}g</b><span>avg protein</span></div></div>
+      <div><b>${picked}</b><span>on shopping list</span></div>
+      <div><b>${avg("kcal")}</b><span>avg kcal / serving</span></div></div>
+    ${picked < ids.length ? `<div class="row" style="margin:-4px 0 10px"><span class="small muted" style="flex:1">Tap 🛒 on a meal to add its ingredients to the shopping list.</span>
+      <button class="btn ghost small" id="basket-all">Add all</button></div>` : ""}
     ${meals.map(r => {
-      const rid = keyOf(r.id), s = servingsFor(rid), done = !!cooked[rid];
+      const rid = keyOf(r.id), s = servingsFor(rid), done = !!cooked[rid], basket = inBasket(rid);
       return `<div class="meal ${done ? "cooked" : ""}" data-id="${esc(rid)}">
         <div class="thumb">${pic(r)}</div>
         <div class="body"><button class="title" data-act="open">${esc(r.title)}</button>
           <div class="sub">${isMatch(rid) ? "💞 Matched" : "➕ Added"} · ${r.nutrition ? `${r.nutrition.kcal} kcal` : ""}${r.totalTime ? ` · ${fmtTime(r.totalTime)}` : ""}</div>
           <div class="stepper"><button data-act="less" aria-label="Fewer servings">−</button><span>${s} serving${s === 1 ? "" : "s"}</span><button data-act="more" aria-label="More servings">+</button></div></div>
-        <div class="side"><button class="mini ${done ? "on" : ""}" data-act="cooked" aria-label="Mark cooked" title="Cooked">✓</button>
+        <div class="side"><button class="mini basket ${basket ? "on" : ""}" data-act="basket" aria-pressed="${basket}" aria-label="${basket ? "Take off" : "Put on"} the shopping list" title="${basket ? "On the shopping list" : "Add to shopping list"}">🛒</button>
+          <button class="mini ${done ? "on" : ""}" data-act="cooked" aria-label="Mark cooked" title="Cooked">✓</button>
           <button class="mini" data-act="remove" aria-label="Remove from meal list" title="Remove">✕</button></div></div>`;
     }).join("")}
     <div class="row" style="margin-top:6px"><button class="btn secondary" style="flex:1" id="to-shop">🛒 Shopping list</button>
@@ -453,11 +460,17 @@ function renderMeals() {
     if (act === "open") openRecipe(rid);
     if (act === "less" || act === "more") store.set(`servings/${rid}`, Math.max(1, Math.min(16, servingsFor(rid) + (act === "more" ? 1 : -1))));
     if (act === "cooked") store.set(`cooked/${rid}`, cooked[rid] ? null : true);
+    if (act === "basket") {
+      const r = byId.get(rid), on = !inBasket(rid);
+      store.set(`basket/${rid}`, on ? true : null);
+      toast(on ? `${r.title} added to the shopping list` : `${r.title} taken off the shopping list`);
+    }
     if (act === "remove") removeFromPlan(rid);
     if (act) render();
   }));
   $("#to-shop").onclick = () => showTab("shop");
   $("#finish-week").onclick = finishWeek;
+  $("#basket-all", view)?.addEventListener("click", () => { for (const rid of ids) if (!inBasket(rid)) store.set(`basket/${rid}`, true); toast("All meals added to the shopping list"); render(); });
 }
 
 function removeFromPlan(rid) {
@@ -466,6 +479,7 @@ function removeFromPlan(rid) {
   store.set(`added/${rid}`, null);
   store.set(`servings/${rid}`, null);
   store.set(`cooked/${rid}`, null);
+  store.set(`basket/${rid}`, null);
   toast(`Removed ${r?.title ?? "meal"}`);
 }
 
@@ -479,6 +493,7 @@ function finishWeek() {
     store.set(`added/${rid}`, null);
     store.set(`servings/${rid}`, null);
     store.set(`cooked/${rid}`, null);
+    store.set(`basket/${rid}`, null);
   }
   store.set("shop", null);
   toast("Fresh week! Time to swipe 🔥");
@@ -487,7 +502,7 @@ function finishWeek() {
 
 // ---------- shopping list ----------
 function shoppingItems() {
-  const meals = planIds().map(rid => ({ recipe: byId.get(rid), servings: servingsFor(rid) }));
+  const meals = basketIds().map(rid => ({ recipe: byId.get(rid), servings: servingsFor(rid) }));
   const checked = store.get("shop/checked") || {};
   const moved = store.get("shop/moved") || {};
   const items = buildShoppingList(meals).map(i => ({ ...i, id: keyOf(i.key), cat: moved[keyOf(i.key)] || i.cat }));
@@ -505,12 +520,16 @@ function renderShop() {
   const items = shoppingItems();
   const keepInput = $("#extra-input", view)?.value || "";
   const focused = document.activeElement?.id === "extra-input";
-  if (!planIds().length && !items.length) {
-    if (!setHtml(view, `<div class="empty"><div class="big">🛒</div><h3>Nothing to buy yet</h3><p class="muted">Your shopping list builds itself from the meal list.</p></div>`)) return;
+  if (!basketIds().length && !items.length) {
+    const planned = planIds().length;
+    if (!setHtml(view, `<div class="empty"><div class="big">🛒</div><h3>Nothing to buy yet</h3>
+      <p class="muted">${planned ? `You have ${planned} meal${planned === 1 ? "" : "s"} planned. Tap 🛒 on the ones you want to shop for and their ingredients appear here.` : "Pick meals on the meal list with 🛒 and their ingredients appear here."}</p>
+      ${planned ? `<button class="btn" id="go-meals">Choose meals</button>` : ""}</div>`)) return;
+    $("#go-meals", view)?.addEventListener("click", () => showTab("meals"));
     return;
   }
   const left = items.filter(i => !i.checked).length;
-  if (!setHtml(view, `<div class="row" style="margin-bottom:10px"><span class="muted small">${left} of ${items.length} left · from ${planIds().length} meal${planIds().length === 1 ? "" : "s"}</span><span class="spacer"></span>
+  if (!setHtml(view, `<div class="row" style="margin-bottom:10px"><span class="muted small">${left} of ${items.length} left · from ${basketIds().length} meal${basketIds().length === 1 ? "" : "s"}</span><span class="spacer"></span>
       <button class="btn ghost small" id="share-list">Share</button><button class="btn ghost small" id="clear-ticked">Clear ticked</button></div>
     <form class="add-row" id="extra-form"><input class="input" id="extra-input" placeholder="Add something else (e.g. milk, loo roll)" autocomplete="off" value="${esc(keepInput)}"><button class="btn" aria-label="Add item">＋</button></form>
     ${CATEGORIES.map(c => {
@@ -662,14 +681,19 @@ function openRecipe(rid) {
       ${r.url ? `<a class="btn secondary block" href="${esc(r.url)}" target="_blank" rel="noopener">Read the recipe on ${esc(r.source)} ↗</a>` : ""}
       <p class="small muted" style="margin-top:12px">${myVote == null ? "You haven't swiped on this one yet." : isYes(myVote) ? "You swiped yes on this." : "You swiped no on this."}</p>
       <div class="sticky-actions">
-        ${inPlan ? `<button class="btn secondary block" data-act="remove">Remove from meal list</button>` : `<button class="btn block" data-act="add">＋ Add to meal list</button>`}
+        ${inPlan ? `<div class="row">${inBasket(rid) ? `<button class="btn secondary" style="flex:1" data-act="unbasket">Take off shopping list</button>` : `<button class="btn" style="flex:1" data-act="basket">🛒 Add to shopping list</button>`}
+          <button class="btn secondary" data-act="remove">Remove meal</button></div>`
+        : `<button class="btn block" data-act="add">＋ Add to meal list</button>`}
       </div>
     </div>`, sheet => {
-    sheet.querySelector("[data-act]").addEventListener("click", e => {
-      if (e.currentTarget.dataset.act === "add") { store.set(`added/${rid}`, Date.now()); toast(`Added ${r.title}`); }
-      else removeFromPlan(rid);
+    sheet.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", e => {
+      const act = e.currentTarget.dataset.act;
+      if (act === "add") { store.set(`added/${rid}`, Date.now()); toast(`Added ${r.title} to the meal list`); }
+      if (act === "basket") { store.set(`basket/${rid}`, true); toast(`${r.title} added to the shopping list`); }
+      if (act === "unbasket") { store.set(`basket/${rid}`, null); toast(`${r.title} taken off the shopping list`); }
+      if (act === "remove") removeFromPlan(rid);
       closeSheet(); render();
-    });
+    }));
   });
 }
 
@@ -857,10 +881,19 @@ function switchStore(next) {
   render();
 }
 
+// Before 🛒 existed every planned meal was on the shopping list; keep those so nobody's list empties.
+// With sync, wait until the shared data has actually arrived.
+function migrateBasket() {
+  if (!library.recipes.length || store.get("meta/basketPicking")) return;
+  if (store.kind === "cloud" && store.status !== "live") return;
+  for (const rid of planIds()) store.set(`basket/${rid}`, true);
+  store.set("meta/basketPicking", true);
+}
+
 function onStoreChange(info) {
   // Connection status changes only affect the little sync indicator.
-  if (info.status) { renderStatus(); return; }
-  if (info.remote) checkNewMatches();
+  if (info.status) { renderStatus(); if (info.status === "live") migrateBasket(); return; }
+  if (info.remote) { migrateBasket(); checkNewMatches(); }
   if (document.querySelector(".sheet.open") && !info.status) { renderBadges(); return; }
   render();
 }
@@ -903,5 +936,6 @@ if (invite) {
   history.replaceState(null, "", location.pathname);
   if (!(settings.mode === "cloud" && settings.code === invite.code)) joinHousehold(invite);
 } else if (!settings.onboarded) onboarding();
+migrateBasket();
 checkNewMatches();
 render();
