@@ -1,5 +1,5 @@
 /* Meal Match offline support. Bump VERSION when you change the app files so phones pick up the update. */
-const VERSION = "meal-match-v3";
+const VERSION = "meal-match-v4";
 const SHELL = ["./", "index.html", "app.js", "lib/ingredients.js", "lib/classify.js", "lib/sync.js", "data/recipes.json", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
