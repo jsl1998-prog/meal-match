@@ -224,6 +224,8 @@ pre.code { background: var(--surface-2); padding: 10px; border-radius: 10px; fon
 @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
 @keyframes pop { from { transform: scale(.7); opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
+.update-bar { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--safe-top) + 10px); z-index: 60; display: flex; align-items: center; gap: 12px; background: var(--ink); color: var(--bg); padding: 10px 10px 10px 16px; border-radius: 14px; box-shadow: var(--shadow); font-weight: 600; font-size: 14px; width: max-content; max-width: calc(100% - 32px); }
+.update-bar button { border: 0; border-radius: 10px; padding: 8px 12px; font-weight: 700; background: var(--accent); color: var(--accent-ink); }
 .toast { position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 86px); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600; z-index: 70; box-shadow: var(--shadow); max-width: calc(100% - 32px); animation: fade .2s; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 @media (min-width: 520px) { .grid { grid-template-columns: repeat(3, 1fr); } }
@@ -252,7 +254,19 @@ pre.code { background: var(--surface-2); padding: 10px; border-radius: 10px; fon
 <div id="sheet-root"></div>
 <script type="module" src="app.js"></script>
 <script>
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js");
+// Offline support, and picking up new versions. Phones often keep the app open in the background,
+// so check for an update whenever it comes back into view, and say when a new version is ready.
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(reg => {
+    const check = () => reg.update().catch(() => {});
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(); });
+    setInterval(check, 30 * 60 * 1000);
+  }).catch(() => {});
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (hadController) window.dispatchEvent(new Event("mm-update"));
+  });
+}
 </script>
 </body>
 </html>

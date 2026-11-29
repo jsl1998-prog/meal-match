@@ -925,6 +925,17 @@ function onboarding() {
   });
 }
 
+// ---------- updates ----------
+// A new version has taken over in the background: offer a one-tap refresh rather than reloading mid-swipe.
+addEventListener("mm-update", () => {
+  if (document.querySelector(".update-bar")) return;
+  const bar = document.createElement("div");
+  bar.className = "update-bar"; bar.setAttribute("role", "status");
+  bar.innerHTML = `<span>✨ A new version of Meal Match is ready</span><button>Refresh</button>`;
+  bar.querySelector("button").addEventListener("click", () => location.reload());
+  document.body.append(bar);
+});
+
 // ---------- start ----------
 store.subscribe(onStoreChange);
 // Phones often reload a home-screen app when you switch back to it, so reopen on the same tab.
