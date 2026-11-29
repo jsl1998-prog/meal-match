@@ -559,9 +559,10 @@ async function shareList(items) {
 let libQuery = "", libFilter = "all", libLimit = 40;
 const libCat = { meal: "all", diet: "all", cuisine: "all" };
 const LIB_FILTERS = [
-  ["all", "Any"], ["new", "🆕 New this week"], ["liked", "♥ I liked"], ["quick", "⚡ Quick"], ["light", "🥗 Under 500 kcal"],
-  ["BBC Good Food", "BBC Good Food"], ["The Guardian", "The Guardian"], ["ottolenghi", "Ottolenghi"],
+  ["all", "Any"], ["new", "🆕 New this week"], ["liked", "♥ I liked"], ["quick", "⚡ Quick"], ["light", "🥗 Under 500 kcal"], ["ottolenghi", "Ottolenghi"],
 ];
+// One chip per site in the library, so new sources show up without an app change.
+const sourceFilters = () => [...new Set(library.recipes.map(r => r.source))].filter(x => !/ottolenghi/i.test(x)).sort().map(x => [`src:${x}`, x]);
 
 function renderRecipes() {
   const view = $("#view-recipes");
@@ -576,7 +577,7 @@ function renderRecipes() {
     if (libFilter === "quick" && !isQuick(r)) return false;
     if (libFilter === "light" && !(r.nutrition && r.nutrition.kcal < 500)) return false;
     if (libFilter === "ottolenghi" && !/ottolenghi/i.test(r.source + " " + r.author)) return false;
-    if (["BBC Good Food", "The Guardian"].includes(libFilter) && r.source !== libFilter) return false;
+    if (libFilter.startsWith("src:") && r.source !== libFilter.slice(4)) return false;
     if (q && !`${r.title} ${r.description} ${r.ingredients.join(" ")} ${r.author} ${r.cuisine} ${r.diet} ${(r.meals || []).join(" ")} ${(r.tags || []).join(" ")}`.toLowerCase().includes(q)) return false;
     return true;
   });
@@ -586,7 +587,7 @@ function renderRecipes() {
   const plan = new Set(planIds());
   view.innerHTML = `<div class="search"><input class="input" id="lib-search" type="search" placeholder="Search recipes or ingredients" value="${esc(libQuery)}"></div>
     <div class="filters">${categoryChips(libCat, pool)}
-    <div class="chips">${LIB_FILTERS.map(([k, l]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${libFilter === k}">${l}</button>`).join("")}</div></div>
+    <div class="chips">${[...LIB_FILTERS, ...sourceFilters()].map(([k, l]) => `<button class="chip" data-f="${esc(k)}" aria-pressed="${libFilter === k}">${l}</button>`).join("")}</div></div>
     ${newCount && libFilter === "all" && !q ? `<div class="banner"><span style="font-size:22px">🆕</span><div><b>${newCount} new recipe${newCount === 1 ? "" : "s"} this week</b><br>They're at the front of your swipe deck.</div></div>` : ""}
     <p class="small muted" style="margin:0 0 10px">${list.length} recipe${list.length === 1 ? "" : "s"}${updated ? ` · library updated ${updated}` : ""}</p>
     <div class="grid">${list.slice(0, libLimit).map(r => {
@@ -700,7 +701,7 @@ function openSettings() {
     <div id="mode-panel">${cloud ? cloudPanel() : `<p class="small muted">Take turns: tap the name at the top of the Swipe screen to switch who's swiping. Everything is saved on this phone.</p>`}</div>
 
     <div class="card-box"><h3>Recipe library</h3>
-      <p class="small muted" style="margin:0">${library.recipes.length} recipes${library.updatedAt ? `, last updated ${new Date(library.updatedAt).toLocaleDateString()}` : ""}. New breakfast, lunch and dinner recipes from BBC Good Food, The Guardian and Ottolenghi are added every week. Every recipe has a photo.</p></div>
+      <p class="small muted" style="margin:0">${library.recipes.length} recipes${library.updatedAt ? `, last updated ${new Date(library.updatedAt).toLocaleDateString()}` : ""}. New breakfast, lunch and dinner recipes from BBC Good Food, olive, The Happy Foodie, Waitrose, Ocado, The Guardian and Ottolenghi are added every week. Every recipe has a photo.</p></div>
 
     <div class="card-box"><h3>Start over</h3>
       <button class="btn secondary block" id="reset-mine">Reset ${esc(nameOf(me()))}'s swipes</button>

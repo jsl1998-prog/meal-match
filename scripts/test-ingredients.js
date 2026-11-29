@@ -6,6 +6,7 @@ import { classify } from "../lib/classify.js";
 import { extractFeedLinks, extractLinks, findRecipeJsonLd, finishRecipe, ingredientsFromArticle, isoMinutes, recheck, servingsFrom, SOURCES } from "./update-recipes.js";
 
 let passed = 0;
+const src = name => SOURCES.find(x => x.name === name);
 const test = (name, fn) => { fn(); passed++; console.log("ok  " + name); };
 
 test("parses quantities, units and categories", () => {
@@ -62,12 +63,12 @@ test("extracts a schema.org recipe from a page", () => {
   assert.equal(isoMinutes(ld.totalTime), 45);
   assert.equal(isoMinutes("PT1H10M"), 70);
   const base = { url: "https://www.bbcgoodfood.com/recipes/smoky-chickpea-stew", urlSlug: "smoky-chickpea-stew", title: ld.name, servings: 4, ingredients: ld.recipeIngredient, nutrition: ld.nutrition };
-  const r = finishRecipe(SOURCES[0], { ...base, image: ld.image.url, hints: { meal: "dinner" } });
+  const r = finishRecipe(src("BBC Good Food"), { ...base, image: ld.image.url, hints: { meal: "dinner" } });
   assert.equal(r.id, "bbc-smoky-chickpea-stew");
   assert.equal(r.nutritionSource, "BBC Good Food");
   assert.equal(r.diet, "vegan");
   assert.deepEqual(r.meals, ["dinner"]);
-  assert.equal(finishRecipe(SOURCES[0], base), null, "no picture, not used");
+  assert.equal(finishRecipe(src("BBC Good Food"), base), null, "no picture, not used");
 });
 
 test("pulls ingredient lines out of a Guardian-style article", () => {
@@ -83,12 +84,28 @@ test("pulls ingredient lines out of a Guardian-style article", () => {
 
 test("finds recipe links on listing pages and feeds", () => {
   const html = `<a href="/recipes/chicken-tikka">x</a><a href="/recipes/collection/easy">y</a><a href="https://www.bbcgoodfood.com/recipes/dal?x=1">z</a>`;
-  assert.deepEqual(extractLinks(html, "https://www.bbcgoodfood.com/recipes/collection/easy", SOURCES[0].link), ["https://www.bbcgoodfood.com/recipes/chicken-tikka", "https://www.bbcgoodfood.com/recipes/dal"]);
+  assert.deepEqual(extractLinks(html, "https://www.bbcgoodfood.com/recipes/collection/easy", src("BBC Good Food").link), ["https://www.bbcgoodfood.com/recipes/chicken-tikka", "https://www.bbcgoodfood.com/recipes/dal"]);
   const rss = `<rss><channel><item><title>A</title><link>https://www.theguardian.com/food/2026/nov/21/yotam-ottolenghi-winter-recipes</link></item></channel></rss>`;
-  assert.deepEqual(extractFeedLinks(rss, SOURCES[1].link), ["https://www.theguardian.com/food/2026/nov/21/yotam-ottolenghi-winter-recipes"]);
+  assert.deepEqual(extractFeedLinks(rss, src("The Guardian").link), ["https://www.theguardian.com/food/2026/nov/21/yotam-ottolenghi-winter-recipes"]);
   const atom = `<feed><entry><title>B</title><link rel="alternate" href="https://ottolenghi.co.uk/blogs/recipes/roasted-squash"/></entry></feed>`;
-  assert.deepEqual(extractFeedLinks(atom, SOURCES[2].link), ["https://ottolenghi.co.uk/blogs/recipes/roasted-squash"]);
-  assert.deepEqual(extractLinks(`<a href="/recipes/lamb-kofta">k</a>`, "https://www.ottolenghi.co.uk/recipes", SOURCES[2].link), ["https://www.ottolenghi.co.uk/recipes/lamb-kofta"]);
+  assert.deepEqual(extractFeedLinks(atom, src("Ottolenghi").link), ["https://ottolenghi.co.uk/blogs/recipes/roasted-squash"]);
+  assert.deepEqual(extractLinks(`<a href="/recipes/lamb-kofta">k</a>`, "https://www.ottolenghi.co.uk/recipes", src("Ottolenghi").link), ["https://www.ottolenghi.co.uk/recipes/lamb-kofta"]);
+});
+
+test("recognises recipe links on the new sites", () => {
+  const yes = {
+    "olive": ["https://www.olivemagazine.com/recipes/vegan/vegan-chilli/", "https://www.olivemagazine.com/recipes/quick-and-easy/prawn-linguine"],
+    "The Happy Foodie": ["https://thehappyfoodie.co.uk/recipes/ultimate-tomato-pasta/"],
+    "Waitrose": ["https://www.waitrose.com/ecom/recipes/chicken-tikka-masala"],
+    "Ocado": ["https://www.ocado.com/recipes/chicken-fajitas/12345", "https://www.ocado.com/webshop/recipes/pesto-pasta/678"],
+  };
+  const no = {
+    "olive": ["https://www.olivemagazine.com/recipes/collection/best-vegan-recipes/"],
+    "Waitrose": ["https://www.waitrose.com/ecom/recipes/collections/quick-dinners"],
+    "Ocado": ["https://www.ocado.com/recipes/search"],
+  };
+  for (const [name, urls] of Object.entries(yes)) for (const u of urls) assert.ok(src(name).link.test(u), `${name}: ${u}`);
+  for (const [name, urls] of Object.entries(no)) for (const u of urls) assert.ok(!src(name).link.test(u), `${name} should skip ${u}`);
 });
 
 test("sorts recipes by meal, diet and cuisine", () => {

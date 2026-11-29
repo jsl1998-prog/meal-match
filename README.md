@@ -5,7 +5,7 @@ A meal planner for two. You each swipe on breakfasts, lunches and dinners. When 
 - **Swipe:** left = yes by default, as asked. You can flip this in ⚙️ Settings. Use ↩︎ to undo. Recipes your partner already liked come first, then the week's new ones. Pick what to swipe on with the chips at the top: **Breakfast / Lunch / Dinner**, **Vegan / Veggie / Fish / Meat** (Veggie includes vegan dishes) and a cuisine such as **Italian, Mediterranean, Greek, Spanish, French, Middle Eastern, North African, Indian, Chinese, Japanese, Korean, Thai, Vietnamese, South East Asian, Mexican, American, British or Caribbean**.
 - **Meal list:** your matches, plus anything you add from the library. You can change servings per meal (the shopping amounts scale with it), tick meals off as cooked and "Finish week" to start fresh.
 - **Shopping list:** amounts are merged across recipes (e.g. 2 onions + 1 onion = 3). Tick items off, add extras (they're sorted into a section automatically), move items between sections with ⇅, and share or copy the list.
-- **Recipes:** browse by meal, diet and cuisine (each chip shows how many recipes it has), search, and filter by new this week, quick, under 500 kcal or source. Every recipe has a photo. Every recipe shows nutrition per serving: calories, protein, carbs, fat, saturates, fibre, sugars and salt.
+- **Recipes:** browse by meal, diet and cuisine (each chip shows how many recipes it has), search, and filter by new this week, quick, under 500 kcal or site. Every recipe has a photo. Every recipe shows nutrition per serving: calories, protein, carbs, fat, saturates, fibre, sugars and salt.
 - Installs to your home screen and works offline.
 
 ## Swiping together
@@ -17,7 +17,7 @@ A meal planner for two. You each swipe on breakfasts, lunches and dinners. When 
 
 `.github/workflows/update-recipes.yml` runs every Monday (and whenever you press **Run workflow** on the Actions tab). It runs `scripts/update-recipes.js`, which:
 
-1. finds new recipes on **BBC Good Food** collection pages, in **The Guardian** (public RSS feeds, including Yotam Ottolenghi's column) and on **ottolenghi.co.uk**,
+1. finds new recipes on **BBC Good Food** and **olive magazine** collection pages, **The Happy Foodie**, **Waitrose** and **Ocado** recipe pages (via their listing pages and sitemaps), **The Guardian** (public RSS feeds, including Yotam Ottolenghi's column) and **ottolenghi.co.uk**, following each site's robots.txt,
 2. reads each page's schema.org Recipe data (or the ingredient lines in Guardian articles),
 3. sorts each recipe into breakfast / lunch / dinner, vegan / veggie / fish / meat and a cuisine (`lib/classify.js`), and skips desserts, drinks, baking, sauces and anything without a photo that loads,
 4. uses the publisher's nutrition figures where the page gives them (BBC Good Food does), and otherwise estimates them from the ingredients using the built-in table in `lib/ingredients.js`,
@@ -25,7 +25,7 @@ A meal planner for two. You each swipe on breakfasts, lunches and dinners. When 
 
 The app stores titles, ingredients, timings, nutrition, the photo address and a link. The method stays on the publisher's site behind a "Read the recipe on …" button, which keeps the published file clear of their copyrighted text.
 
-All three sources are free to read, and no accounts, API keys or repository secrets are needed.
+All the sources are free to read, and no accounts, API keys or repository secrets are needed.
 
 ## Run it
 

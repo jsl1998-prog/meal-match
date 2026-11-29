@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Weekly recipe updater. Run by .github/workflows/update-recipes.yml (or `npm run update-recipes`).
 //
-// Finds new recipes from BBC Good Food, The Guardian (including Yotam Ottolenghi's column) and
-// ottolenghi.co.uk (all free to read, no account or API key needed), reads their schema.org Recipe
-// data (or the article text for Guardian pieces), and appends them to data/recipes.json with
+// Finds new recipes from BBC Good Food, olive magazine, The Happy Foodie, Waitrose, Ocado, The Guardian
+// (including Yotam Ottolenghi's column) and ottolenghi.co.uk (all free to read, no account or API key
+// needed). Recipes are found on listing pages, RSS feeds and the sites' own sitemaps. It reads their
+// schema.org Recipe data (or the article text for Guardian pieces), and appends them to data/recipes.json with
 // nutrition per serving. Publisher nutrition is used when the page has it; otherwise it is
 // estimated from the ingredients.
 //
@@ -18,6 +19,7 @@
 // Env:      MAX_NEW_PER_SOURCE (default 15), MAX_LIBRARY (default 800)
 
 import { readFile, writeFile } from "node:fs/promises";
+import { gunzipSync } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { dirname, join } from "node:path";
 import { estimateNutrition, fromSchemaNutrition, matchEntry, parseIngredient, slug } from "../lib/ingredients.js";
@@ -52,6 +54,42 @@ const SOURCES = [
       bbc("british-recipes", { cuisineHint: "British" }), bbc("caribbean-recipes", { cuisineHint: "Caribbean" }),
     ],
     link: /^https:\/\/www\.bbcgoodfood\.com\/recipes\/(?!collection\/|category\/)[a-z0-9-]+\/?$/,
+  },
+  {
+    // Same publisher as BBC Good Food, so the same kind of recipe data.
+    name: "olive", prefix: "olive", home: "https://www.olivemagazine.com/recipes/",
+    listings: [
+      ["https://www.olivemagazine.com/recipes/", {}],
+      ...["best-ever-healthy-dinner-recipes", "quick-dinner-recipes", "midweek-meal-recipes", "best-vegetarian-recipes", "best-ever-vegan-recipes", "best-ever-fish-recipes",
+        "best-ever-breakfast-recipes", "brunch-recipes", "lunch-recipes", "best-ever-salad-recipes", "best-ever-soup-recipes", "italian-recipes", "indian-recipes", "chinese-recipes",
+        "mexican-recipes", "thai-recipes", "middle-eastern-recipes", "japanese-recipes", "korean-recipes", "spanish-recipes", "greek-recipes", "french-recipes"]
+        .map(c => [`https://www.olivemagazine.com/recipes/collection/${c}/`, {}]),
+    ],
+    sitemapMatch: /recipe/i,
+    link: /^https:\/\/www\.olivemagazine\.com\/recipes\/(?!collection\/|recipe-collection\/)[a-z0-9-]+\/[a-z0-9-]+\/?$/,
+  },
+  {
+    name: "The Happy Foodie", prefix: "happyfoodie", home: "https://thehappyfoodie.co.uk/recipes/",
+    listings: [
+      ["https://thehappyfoodie.co.uk/recipes/", {}],
+      ...["breakfast", "brunch", "lunch", "dinner", "quick-and-easy", "vegan", "vegetarian", "fish", "italian", "indian", "chinese", "mexican", "thai", "middle-eastern", "japanese", "korean", "mediterranean"]
+        .map(t => [`https://thehappyfoodie.co.uk/tags/${t}/`, {}]),
+    ],
+    sitemapMatch: /recipe/i,
+    link: /^https:\/\/thehappyfoodie\.co\.uk\/recipes\/[a-z0-9-]+\/?$/,
+  },
+  {
+    name: "Waitrose", prefix: "waitrose", home: "https://www.waitrose.com/ecom/recipes",
+    listings: [["https://www.waitrose.com/ecom/recipes", {}]],
+    sitemapMatch: /recipe/i,
+    link: /^https:\/\/www\.waitrose\.com\/ecom\/recipes\/(?!collections?\/|search|tag\/)[a-z0-9-]+\/?$/,
+  },
+  {
+    name: "Ocado", prefix: "ocado", home: "https://www.ocado.com/recipes",
+    listings: [["https://www.ocado.com/recipes", {}]],
+    sitemapMatch: /recipe/i,
+    // Ocado recipe addresses have been /recipes/<slug>/<id> and /webshop/recipes/<slug>/<id>.
+    link: /^https:\/\/www\.ocado\.com\/(?:webshop\/)?recipes?\/(?!search|collections?\/|category\/)[a-z0-9-]+(?:\/[a-z0-9-]+)?\/?$/,
   },
   {
     name: "The Guardian", prefix: "guardian",
@@ -107,26 +145,83 @@ async function imageWorks(url) {
   } catch { return false; } finally { clearTimeout(t); }
 }
 
-async function allowedByRobots(url) {
-  const u = new URL(url);
-  if (!robotsCache.has(u.host)) {
-    let rules = [];
+// robots.txt: Allow/Disallow for "*" (or us), longest match wins, plus the Sitemap: lines.
+async function robotsFor(origin) {
+  if (!robotsCache.has(origin)) {
+    const rules = [], sitemaps = [];
     try {
-      const txt = await fetchText(`${u.origin}/robots.txt`, { accept: "text/plain", skipRobots: true });
-      let applies = false;
+      const txt = await fetchText(`${origin}/robots.txt`, { accept: "text/plain", skipRobots: true });
+      let applies = false, lastWasAgent = false;
       for (const line of txt.split(/\r?\n/)) {
-        const [k, ...rest] = line.split(":");
-        const v = rest.join(":").trim();
-        if (/^user-agent$/i.test(k.trim())) applies = v === "*" || /mealmatch/i.test(v);
-        else if (applies && /^disallow$/i.test(k.trim()) && v) rules.push(v);
+        const clean = line.replace(/#.*/, "").trim();
+        const i = clean.indexOf(":");
+        if (i < 0) continue;
+        const k = clean.slice(0, i).trim().toLowerCase(), v = clean.slice(i + 1).trim();
+        if (k === "user-agent") {
+          const match = v === "*" || /mealmatch/i.test(v);
+          applies = lastWasAgent ? applies || match : match;
+          lastWasAgent = true;
+          continue;
+        }
+        lastWasAgent = false;
+        if (k === "sitemap" && v) sitemaps.push(v);
+        else if (applies && (k === "disallow" || k === "allow") && v) rules.push({ allow: k === "allow", path: v });
       }
     } catch { /* no robots.txt: allowed */ }
-    robotsCache.set(u.host, rules);
+    robotsCache.set(origin, { rules, sitemaps });
   }
-  return !robotsCache.get(u.host).some(rule => {
-    const re = new RegExp("^" + rule.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
-    return re.test(u.pathname + u.search);
-  });
+  return robotsCache.get(origin);
+}
+
+async function allowedByRobots(url) {
+  const u = new URL(url);
+  const { rules } = await robotsFor(u.origin);
+  const path = u.pathname + u.search;
+  let best = null;
+  for (const r of rules) {
+    const re = new RegExp("^" + r.path.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
+    if (re.test(path) && (!best || r.path.length > best.path.length || (r.path.length === best.path.length && r.allow))) best = r;
+  }
+  return !best || best.allow;
+}
+
+// Recipe URLs from a site's sitemaps (named in robots.txt, or the usual places). Only follows
+// sitemap files whose address matches `want` (e.g. /recipe/), so it doesn't read the whole site.
+async function sitemapLinks(src) {
+  const origin = new URL(src.home).origin;
+  const { sitemaps } = await robotsFor(origin);
+  const queue = [...new Set([...sitemaps, ...(src.sitemaps || []), `${origin}/sitemap.xml`, `${origin}/sitemap_index.xml`])];
+  const seen = new Set(), out = new Set();
+  let reads = 0;
+  while (queue.length && reads < 12 && out.size < 3000) {
+    const url = queue.shift();
+    if (seen.has(url)) continue;
+    seen.add(url);
+    let xml;
+    try { xml = await fetchXml(url); reads++; } catch (e) { if (sitemaps.includes(url) || (src.sitemaps || []).includes(url)) console.warn(`  sitemap ${url}: ${e.message}`); continue; }
+    const locs = [...xml.matchAll(/<loc>\s*(?:<!\[CDATA\[)?([^<\]]+?)(?:\]\]>)?\s*<\/loc>/g)].map(m => decode(m[1]));
+    if (/<sitemapindex/i.test(xml)) {
+      // Recipe sitemaps first; skip product, image, news and category sitemaps.
+      const kids = locs.filter(l => src.sitemapMatch.test(l));
+      queue.unshift(...kids.sort().reverse());
+    } else {
+      for (const l of locs) { const u = l.replace(/[?#].*$/, ""); if (src.link.test(u)) out.add(u); }
+    }
+  }
+  return [...out];
+}
+
+async function fetchXml(url) {
+  if (!(await allowedByRobots(url))) throw new Error("disallowed by robots.txt");
+  await sleep(1200);
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": UA, Accept: "application/xml,text/xml,*/*" }, signal: ctrl.signal, redirect: "follow" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    return (buf[0] === 0x1f && buf[1] === 0x8b ? gunzipSync(buf) : buf).toString("utf8");
+  } finally { clearTimeout(t); }
 }
 
 function decode(s) {
@@ -298,7 +393,7 @@ async function recipeFromPage(src, url, hint = {}) {
   if (ld) {
     return finishRecipe(src, {
       hints: { ...hint, category: ld.recipeCategory, cuisine: ld.recipeCuisine, keywords: ld.keywords },
-      url, urlSlug: url.split("/").filter(Boolean).pop(),
+      url, urlSlug: urlSlug(url),
       title: ld.name, description: ld.description || metaContent(html, "og:description"),
       image: imageFrom(ld.image) || metaContent(html, "og:image"),
       servings: servingsFrom(ld.recipeYield), totalTime: isoMinutes(ld.totalTime) || (isoMinutes(ld.prepTime) || 0) + (isoMinutes(ld.cookTime) || 0) || null,
@@ -310,7 +405,7 @@ async function recipeFromPage(src, url, hint = {}) {
   const body = (html.match(/<article[\s\S]*?<\/article>/i) || [html])[0];
   return finishRecipe(src, {
     hints: { ...hint, keywords: metaContent(html, "keywords") },
-    url, urlSlug: url.split("/").filter(Boolean).pop(),
+    url, urlSlug: urlSlug(url),
     title: metaContent(html, "og:title") || decode((html.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]),
     description: metaContent(html, "og:description"), image: metaContent(html, "og:image"),
     servings: servingsFromText(body), ingredients: ingredientsFromArticle(body), author: metaContent(html, "author"),
@@ -335,8 +430,19 @@ async function collectFrom(src, known) {
   for (const [page, hint] of src.listings || []) {
     try {
       const { text, url } = await fetchPage(page);
-      addQueue(extractLinks(text, url, src.link), hint, page);
+      const links = extractLinks(text, url, src.link);
+      addQueue(links, hint, page);
+      // When a page yields nothing, show what recipe-ish links it does have so the pattern can be fixed.
+      if (!links.length) {
+        const sample = [...new Set([...text.matchAll(/href="([^"]*recipe[^"]*)"/gi)].map(m => absolute(m[1], url)).filter(Boolean))].slice(0, 5);
+        if (sample.length) console.log(`    e.g. ${sample.join("  ")}`);
+      }
     } catch (e) { console.warn(`  ${page}: ${e.message}`); }
+  }
+  // Sitemaps list every recipe even on sites whose listing pages are built by JavaScript.
+  if (src.sitemapMatch && src.home) {
+    try { addQueue(await sitemapLinks(src), {}, "sitemaps"); }
+    catch (e) { console.warn(`  sitemaps: ${e.message}`); }
   }
   // Shuffle within each listing by week so each run brings variety rather than the same top-of-page picks.
   const week = Math.floor(Date.now() / (7 * 864e5));
@@ -361,6 +467,9 @@ async function collectFrom(src, known) {
   return found;
 }
 
+// The last part of the address that has letters in it (Ocado puts a number at the end).
+function urlSlug(url) { return new URL(url).pathname.split("/").filter(p => /[a-z]/i.test(p)).pop() || ""; }
+
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 
 // Re-sorts a recipe already in the library with the current rules. Returns null if it should go.
@@ -373,7 +482,7 @@ function recheck(r) {
 
 // ---------- main ----------
 
-export { findRecipeJsonLd, ingredientsFromArticle, finishRecipe, recheck, isoMinutes, servingsFrom, extractLinks, extractFeedLinks, decode, SOURCES };
+export { findRecipeJsonLd, ingredientsFromArticle, finishRecipe, recheck, sitemapLinks, allowedByRobots, isoMinutes, servingsFrom, extractLinks, extractFeedLinks, decode, SOURCES };
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) await main();
 
