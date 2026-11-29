@@ -1,0 +1,40 @@
+name: Weekly recipe update
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"   # Mondays, 06:17 UTC
+  workflow_dispatch:        # "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-recipes
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch new recipes
+        env:
+          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
+          MAX_NEW_PER_SOURCE: ${{ vars.MAX_NEW_PER_SOURCE || '8' }}
+        run: node scripts/update-recipes.js
+      - name: Commit the updated library
+        run: |
+          if git diff --quiet -- data/recipes.json; then
+            echo "No changes."
+            exit 0
+          fi
+          # New recipe file means phones should refresh their offline copy.
+          perl -pi -e 's/meal-match-v(\d+)/"meal-match-v".($1+1)/e' sw.js
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add data/recipes.json sw.js
+          git commit -m "Weekly recipe update"
+          git push
