@@ -2,16 +2,16 @@
 // Weekly recipe updater. Run by .github/workflows/update-recipes.yml (or `npm run update-recipes`).
 //
 // Finds new recipes from BBC Good Food, The Guardian (including Yotam Ottolenghi's column) and
-// ottolenghi.co.uk, reads their schema.org Recipe data (or the article text for Guardian pieces),
-// and appends them to data/recipes.json with nutrition per serving. Publisher nutrition is used
-// when the page has it; otherwise it is estimated from the ingredients.
+// ottolenghi.co.uk (all free to read, no account or API key needed), reads their schema.org Recipe
+// data (or the article text for Guardian pieces), and appends them to data/recipes.json with
+// nutrition per serving. Publisher nutrition is used when the page has it; otherwise it is
+// estimated from the ingredients.
 //
 // Only titles, ingredient lists, timings, nutrition, a short description and links are stored.
 // The method stays on the publisher's site and the app links to it.
 //
 // Options:  --offline   only rebuild the starter recipes, fetch nothing
-// Env:      MAX_NEW_PER_SOURCE (default 8), MAX_LIBRARY (default 600),
-//           GUARDIAN_API_KEY (optional; the public "test" key is used otherwise)
+// Env:      MAX_NEW_PER_SOURCE (default 8), MAX_LIBRARY (default 600)
 
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -24,7 +24,6 @@ const OUT = join(ROOT, "data", "recipes.json");
 const OFFLINE = process.argv.includes("--offline");
 const MAX_NEW = +(process.env.MAX_NEW_PER_SOURCE || 8);
 const MAX_LIBRARY = +(process.env.MAX_LIBRARY || 600);
-const GUARDIAN_KEY = process.env.GUARDIAN_API_KEY || "test";
 const UA = "Mozilla/5.0 (compatible; MealMatchRecipeBot/1.0; personal meal planner, weekly)";
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -43,10 +42,6 @@ const SOURCES = [
   },
   {
     name: "The Guardian", prefix: "guardian",
-    guardianApi: [
-      { tag: "tone/recipes", q: "Ottolenghi" },
-      { tag: "tone/recipes" },
-    ],
     feeds: [
       "https://www.theguardian.com/profile/yotamottolenghi/rss",
       "https://www.theguardian.com/tone/recipes/rss",
@@ -256,34 +251,8 @@ async function recipeFromPage(src, url) {
   });
 }
 
-async function guardianFromApi(src, known) {
-  const found = [];
-  for (const query of src.guardianApi) {
-    const params = new URLSearchParams({ "api-key": GUARDIAN_KEY, tag: query.tag, "order-by": "newest", "page-size": "30", "show-fields": "body,thumbnail,byline,trailText" });
-    if (query.q) params.set("q", query.q);
-    const json = JSON.parse(await fetchText(`https://content.guardianapis.com/search?${params}`, { accept: "application/json", skipRobots: true }));
-    for (const item of json.response?.results || []) {
-      if (found.length >= MAX_NEW) return found;
-      if (known.has(item.webUrl)) continue;
-      const f = item.fields || {};
-      const r = finishRecipe(src, {
-        url: item.webUrl, urlSlug: item.webUrl.split("/").pop(),
-        title: item.webTitle, description: f.trailText, image: f.thumbnail, author: f.byline,
-        servings: servingsFromText(f.body || ""), ingredients: ingredientsFromArticle(f.body || ""),
-      });
-      if (r && !known.has(r.id)) { found.push(r); known.add(r.id); known.add(r.url); }
-    }
-  }
-  return found;
-}
-
 async function collectFrom(src, known) {
   const found = [];
-  if (src.guardianApi) {
-    try { found.push(...(await guardianFromApi(src, known))); }
-    catch (e) { console.warn(`  Guardian API failed (${e.message}), falling back to RSS`); }
-    if (found.length >= MAX_NEW) return found;
-  }
   const candidates = [];
   for (const feed of src.feeds || []) {
     try { candidates.push(...extractFeedLinks(await fetchText(feed, { accept: "application/rss+xml,text/xml" }), src.link)); }

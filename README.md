@@ -17,14 +17,14 @@ A meal planner for two. You each swipe on dinners. When you **both** say yes, th
 
 `.github/workflows/update-recipes.yml` runs every Monday (and whenever you press **Run workflow** on the Actions tab). It runs `scripts/update-recipes.js`, which:
 
-1. finds new recipes on **BBC Good Food** collection pages, in **The Guardian** (Open Platform API, falling back to RSS, including Yotam Ottolenghi's column) and on **ottolenghi.co.uk**,
+1. finds new recipes on **BBC Good Food** collection pages, in **The Guardian** (public RSS feeds, including Yotam Ottolenghi's column) and on **ottolenghi.co.uk**,
 2. reads each page's schema.org Recipe data (or the ingredient lines in Guardian articles),
 3. uses the publisher's nutrition figures where the page gives them (BBC Good Food does), and otherwise estimates them from the ingredients using the built-in table in `lib/ingredients.js`,
 4. adds up to 8 new recipes per source to `data/recipes.json` and commits the file.
 
 The app stores titles, ingredients, timings, nutrition and a link. The method stays on the publisher's site behind a "Read the recipe on …" button, which keeps the published file clear of their copyrighted text. The 24 starter recipes ("Our kitchen") were written for this app and include full methods.
 
-Optional: add a free Guardian API key as a repository secret named `GUARDIAN_API_KEY` (from open-platform.theguardian.com). Without one, the shared `test` key is used.
+All three sources are free to read, and no accounts, API keys or repository secrets are needed.
 
 ## Run it
 

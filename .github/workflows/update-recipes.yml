@@ -22,7 +22,6 @@ jobs:
           node-version: 22
       - name: Fetch new recipes
         env:
-          GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
           MAX_NEW_PER_SOURCE: ${{ vars.MAX_NEW_PER_SOURCE || '8' }}
         run: node scripts/update-recipes.js
       - name: Commit the updated library
