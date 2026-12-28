@@ -1,7 +1,2455 @@
 {
- "updatedAt": "2026-12-21T07:38:05.567Z",
- "count": 487,
+ "updatedAt": "2026-12-28T16:40:04.492Z",
+ "count": 534,
  "recipes": [
+  {
+   "id": "bbc-easy-butter-chicken",
+   "title": "Sweet & sour chicken",
+   "source": "BBC Good Food",
+   "author": "Jennifer Joyce",
+   "url": "https://www.bbcgoodfood.com/recipes/easy-butter-chicken",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/30/2020/08/butter-chicken-cf6f9e2.jpg?resize=440,400",
+   "description": "Fancy a healthy version of your favourite Friday night curry? Try our easy butter chicken – the meat can be marinaded the day before so you can get ahead on your prep",
+   "servings": 4,
+   "totalTime": 50,
+   "ingredients": [
+    "500g skinless boneless chicken thighs",
+    "1/2-1 lemon (to taste) juiced",
+    "2 tsp ground cumin",
+    "2 tsp paprika",
+    "1-2 tsp hot chilli powder",
+    "200g natural yogurt",
+    "2 tbsp vegetable oil",
+    "1 large onion chopped",
+    "3 garlic cloves crushed",
+    "1 green chilli deseeded and finely chopped (optional)",
+    "thumb-sized piece ginger grated",
+    "1 tsp garam masala",
+    "2 tsp ground fenugreek",
+    "3 tbsp tomato purée",
+    "300ml chicken stock",
+    "50g flaked almonds toasted",
+    "cooked basmati rice",
+    "naan bread",
+    "mango chutney or lime pickle",
+    "fresh coriander",
+    "lime wedges"
+   ],
+   "nutrition": {
+    "kcal": 402,
+    "protein": 34,
+    "carbs": 13,
+    "fat": 23,
+    "saturates": 4,
+    "fibre": 3,
+    "sugar": 9,
+    "salt": 0.68
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Indian",
+   "tags": [
+    "1 of 5-a-day",
+    "butter chicken",
+    "curry",
+    "family",
+    "family friendly"
+   ],
+   "hints": {
+    "category": "Dinner, Main course, Supper",
+    "keywords": "1 of 5-a-day, butter chicken, Curry, Family, Family friendly, Healthy, healthy chicken curry, Jennifer Joyce",
+    "meal": "dinner"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-piri-piri-chicken-smashed-sweet-potatoes-broccoli",
+   "title": "Chicken and sweet potato traybake",
+   "source": "BBC Good Food",
+   "author": "Cassie Best",
+   "url": "https://www.bbcgoodfood.com/recipes/piri-piri-chicken-smashed-sweet-potatoes-broccoli",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/piri-piri-chicken-with-smashed-sweet-potatoes-broccoli-84cb220.jpg?resize=440,400",
+   "description": "Serve up an easy one-pan traybake of piri-piri chicken with sweet potatoes and broccoli. As well as being simple to make, it delivers three of your 5-a-day",
+   "servings": 2,
+   "totalTime": 75,
+   "ingredients": [
+    "3 large sweet potatoes (about 900g), peeled and cut into large chunks",
+    "oil for drizzling",
+    "6-8 chicken thighs, skin left on",
+    "2 red onions cut into wedges",
+    "25g sachet piri-piri spice mix (or a mild version, if you like)",
+    "300g long-stem broccoli"
+   ],
+   "nutrition": {
+    "kcal": 662,
+    "protein": 32,
+    "carbs": 74,
+    "fat": 23,
+    "saturates": 6,
+    "fibre": 15,
+    "sugar": 40,
+    "salt": 2.1
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Other",
+   "tags": [
+    "broccoli",
+    "cassie best",
+    "family food",
+    "family friendly",
+    "fibre"
+   ],
+   "hints": {
+    "category": "Dinner, Main course, Supper",
+    "keywords": "Broccoli, Cassie Best, Family food, Family friendly, Fibre, Iron, piri piri chicken, Sweet potatoes",
+    "meal": "dinner"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-vegetarian-ramen",
+   "title": "Vegetarian ramen",
+   "source": "BBC Good Food",
+   "author": "Lulu Grimes",
+   "url": "https://www.bbcgoodfood.com/recipes/vegetarian-ramen",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/07/Vegetarian-ramen-0c0831e.jpg?resize=440,400",
+   "description": "Rustle up this warming veggie ramen in just 15 minutes. Think of it as healthy fast food – it's low-fat, low-calorie and low-cost as well",
+   "servings": 1,
+   "totalTime": 15,
+   "ingredients": [
+    "80g pack instant noodles (look for an Asian brand with a flavour like sesame)",
+    "2 spring onions finely chopped",
+    "½ head pak choi",
+    "1 egg",
+    "1 tsp sesame seeds",
+    "chilli sauce to serve"
+   ],
+   "nutrition": {
+    "kcal": 205,
+    "protein": 11,
+    "carbs": 21,
+    "fat": 7,
+    "saturates": 2,
+    "fibre": 4,
+    "sugar": 4,
+    "salt": 0.4
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Japanese",
+   "tags": [
+    "budget",
+    "easy",
+    "easy healthy recipes",
+    "folate"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Supper",
+    "keywords": "Budget, cheap and healthy recipe, Easy, easy healthy recipes, Folate, goodhealth, Healthy, Low calorie"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-honey-chicken",
+   "title": "Honey chicken",
+   "source": "BBC Good Food",
+   "author": "Charlotte Pike",
+   "url": "https://www.bbcgoodfood.com/recipes/honey-chicken",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2022/09/HoneyChicken-43b6c4c.jpg?resize=768,768",
+   "description": "Rustle up this family-friendly honey chicken, flavoured with garlic, soy sauce, lemon and ginger, in 30 minutes. Serve with rice and broccoli for a filling meal",
+   "servings": 4,
+   "totalTime": 30,
+   "ingredients": [
+    "4 chicken breasts (about 600g), trimmed and cut into 2-3cm cubes",
+    "2 tbsp plain flour",
+    "40g piece of ginger peeled and finely grated",
+    "4 garlic cloves finely chopped",
+    "6 tbsp soy sauce",
+    "5 tbsp honey",
+    "½-1 lemon, juiced",
+    "1 tbsp sunflower, vegetable, rice bran or rapeseed oil",
+    "cooked rice and steamed broccoli, to serve (optional)"
+   ],
+   "nutrition": {
+    "kcal": 333,
+    "protein": 36,
+    "carbs": 35,
+    "fat": 6,
+    "saturates": 0.1,
+    "fibre": 1,
+    "sugar": 26,
+    "salt": 3.28
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Other",
+   "tags": [
+    "chicken",
+    "family dishes",
+    "honey"
+   ],
+   "hints": {
+    "category": "Dinner",
+    "keywords": "Chicken, family dishes, Honey",
+    "meal": "dinner"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-indian-butternut-squash-curry",
+   "title": "Butternut squash curry",
+   "source": "BBC Good Food",
+   "author": "Lulu Grimes",
+   "url": "https://www.bbcgoodfood.com/recipes/indian-butternut-squash-curry",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-488679_11-5bfcf60.jpg?resize=440,400",
+   "description": "Up your veg count and get three of your five-a-day with this fragrant, low fat vegetarian curry",
+   "servings": 4,
+   "totalTime": 50,
+   "ingredients": [
+    "200g brown basmati rice",
+    "1 tbsp olive oil",
+    "1 butternut squash diced",
+    "1 red onion diced",
+    "2 tbsp mild curry paste",
+    "300ml vegetable stock",
+    "4 large tomatoes roughly chopped",
+    "400g can chickpeas rinsed and drained",
+    "3 tbsp yoghurt",
+    "small handful coriander chopped"
+   ],
+   "nutrition": {
+    "kcal": 423,
+    "protein": 14,
+    "carbs": 68,
+    "fat": 8,
+    "saturates": 1,
+    "fibre": 12,
+    "sugar": 16,
+    "salt": 0.51
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Indian",
+   "tags": [
+    "basmati rice",
+    "budget recipes",
+    "butternut squash",
+    "cheap eats",
+    "chick peas"
+   ],
+   "hints": {
+    "category": "Dinner, Main course",
+    "cuisine": "Indian",
+    "keywords": "Basmati rice, Budget recipes, Butternut squash, Cheap eats, Chick peas, Chickpea, Chickpea curry, Chickpeas",
+    "meal": "dinner"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-cali-kale-sausage-bake",
+   "title": "Cauli-kale sausage bake",
+   "source": "BBC Good Food",
+   "author": "Chelsie Collins",
+   "url": "https://www.bbcgoodfood.com/recipes/cali-kale-sausage-bake",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/cauli-kale-sausage-bake-68c0e00.jpg?resize=440,400",
+   "description": "This cheap, crowd-pleasing meal is easy, hearty fare. This needs hardly any prep and it's pure comfort food, with a good helping of veg and hot bubbling cheese",
+   "servings": 6,
+   "totalTime": 50,
+   "ingredients": [
+    "680g cauliflower florets",
+    "180g sliced kale",
+    "1 tbsp olive oil",
+    "400g sausages meat squeezed out",
+    "700g cheese sauce (shop-bought is fine, or see a recipe in our goes well with section)",
+    "100g cheddar grated",
+    "mixed leaves to serve (optional)"
+   ],
+   "nutrition": {
+    "kcal": 544,
+    "protein": 23,
+    "carbs": 18,
+    "fat": 41,
+    "saturates": 17,
+    "fibre": 6,
+    "sugar": 5,
+    "salt": 3.5
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Other",
+   "tags": [
+    "1 of 5-a-day",
+    "bake",
+    "budget",
+    "calcium",
+    "cauliflower"
+   ],
+   "hints": {
+    "category": "Dinner, Main course, Supper",
+    "keywords": "1 of 5-a-day, BAKE, Budget, Calcium, Cauliflower, Chelsie Collins, Fibre, Freezable",
+    "meal": "dinner"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-air-fryer-cheese-ham-toastie",
+   "title": "Air fryer cheese & ham toastie",
+   "source": "BBC Good Food",
+   "author": "Silvana Franco",
+   "url": "https://www.bbcgoodfood.com/recipes/air-fryer-cheese-ham-toastie",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2023/08/Cheeseandhamtoastie-5a0a6b2.jpg?resize=768,713",
+   "description": "Make a classic ham & cheese toastie in your air-fryer – try gruyère instead of cheddar, if you like, or sourdough in place of your usual bread",
+   "servings": 1,
+   "totalTime": 20,
+   "ingredients": [
+    "20g butter softened",
+    "2 slices sourdough or other bread",
+    "½ tsp English mustard",
+    "50g grated mature cheddar or gruyère",
+    "1 tbsp chopped chives (optional)",
+    "1 thick slice of ham"
+   ],
+   "nutrition": {
+    "kcal": 627,
+    "protein": 27,
+    "carbs": 43,
+    "fat": 38,
+    "saturates": 22,
+    "fibre": 5,
+    "sugar": 3,
+    "salt": 2.88
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch"
+   ],
+   "diet": "meat",
+   "cuisine": "British",
+   "tags": [
+    "air fryer recipes",
+    "air fryers",
+    "cheese",
+    "ham",
+    "toastie"
+   ],
+   "hints": {
+    "category": "Lunch, Snack",
+    "keywords": "air fryer recipes, air fryers, Cheese, Ham, Toastie",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-smoky-tomato-chipotle-charred-corn-soup",
+   "title": "Smoky tomato, chipotle & charred corn soup",
+   "source": "BBC Good Food",
+   "author": "Esther Clark",
+   "url": "https://www.bbcgoodfood.com/recipes/smoky-tomato-chipotle-charred-corn-soup",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/smoky-tomato-chipotle-charred-corn-soup-4d9d7cf.jpg?resize=440,400",
+   "description": "Dig out the chipotle paste and make this punchy smoky tomato, chipotle and charred sweetcorn soup. An easy midweek meal, you can freeze any leftovers",
+   "servings": 4,
+   "totalTime": 40,
+   "ingredients": [
+    "1 tbsp rapeseed oil",
+    "1 onion finely chopped",
+    "2 garlic cloves chopped",
+    "2 tsp ground coriander",
+    "small bunch of coriander stalks chopped and leaves left whole",
+    "400g can chopped tomatoes",
+    "600ml vegetable stock",
+    "1-1½ tbsp chipotle chilli paste",
+    "2 corn on the cobs",
+    "50g feta crumbled",
+    "4 tbsp fat-free Greek yogurt"
+   ],
+   "nutrition": {
+    "kcal": 185,
+    "protein": 11,
+    "carbs": 16,
+    "fat": 7,
+    "saturates": 2,
+    "fibre": 6,
+    "sugar": 11,
+    "salt": 0.8
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Mexican",
+   "tags": [
+    "chipotle",
+    "corn on the cob",
+    "esther clark",
+    "feta",
+    "goodhealth"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Soup, Starter",
+    "keywords": "Chipotle, Corn on the cob, Esther Clark, Feta, goodhealth, Soup, Sweetcorn",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-red-lentil-chickpea-chilli-soup",
+   "title": "Red lentil, chickpea & chilli soup",
+   "source": "BBC Good Food",
+   "author": "Good Food team",
+   "url": "https://www.bbcgoodfood.com/recipes/red-lentil-chickpea-chilli-soup",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-265545_11-90c5919.jpg?resize=440,400",
+   "description": "Come home to a warming bowlful of this filling, low-fat soup",
+   "servings": 4,
+   "totalTime": 35,
+   "ingredients": [
+    "2 tsp cumin seeds",
+    "large pinch chilli flakes",
+    "1 tbsp olive oil",
+    "1 red onion chopped",
+    "140g red split lentils",
+    "850ml vegetable stock or water",
+    "400g can tomatoes whole or chopped",
+    "200g can chickpeas or ½ a can, drained and rinsed (freeze leftovers)",
+    "small bunch coriander roughly chopped (save a few leaves, to serve)",
+    "4 tbsp 0% Greek yogurt to serve"
+   ],
+   "nutrition": {
+    "kcal": 259,
+    "protein": 17,
+    "carbs": 33,
+    "fat": 5,
+    "saturates": 1,
+    "fibre": 7,
+    "sugar": 10,
+    "salt": 0.62
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "North African",
+   "tags": [
+    "bean soup",
+    "budget",
+    "cheap",
+    "chickpea",
+    "chickpeas"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Main course, Soup",
+    "cuisine": "Moroccan",
+    "keywords": "Bean soup, Budget, Cheap, Chickpea, Chickpeas, Good Food, Healthy recipes, Low cost",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-warm-roasted-squash-and-puy-lentil-salad",
+   "title": "Warm roasted squash and puy lentil salad",
+   "source": "BBC Good Food",
+   "author": "Good Food team",
+   "url": "https://www.bbcgoodfood.com/recipes/warm-roasted-squash-and-puy-lentil-salad",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/recipe-image-legacy-id-814465_11-ed1cbd0.jpg?resize=440,400",
+   "description": "This fresh and vibrant salad makes use of tinned lentils, a storecupboard staple. The result is filling, low-fat and contains all of your five-a-day",
+   "servings": 4,
+   "totalTime": 40,
+   "ingredients": [
+    "1kg butternut squash chunkily diced",
+    "1 ½ tbsp olive oil",
+    "1 garlic clove crushed",
+    "2 tsp thyme leaves",
+    "1 tbsp balsamic vinegar",
+    "1 tsp wholegrain mustard",
+    "2 x cans puy lentils in water",
+    "½ red onion sliced",
+    "100g bag spinach",
+    "150g cherry tomatoes halved",
+    "40g Cheshire cheese",
+    "1-2 tbsp toasted pumpkin seeds"
+   ],
+   "nutrition": {
+    "kcal": 304,
+    "protein": 15,
+    "carbs": 41,
+    "fat": 10,
+    "saturates": 3,
+    "fibre": 13,
+    "sugar": 15,
+    "salt": 0.4
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "North African",
+   "tags": [
+    "josh eagleton",
+    "30-60 minutes",
+    "4 servings",
+    "400 kcal or less",
+    "all your five a day"
+   ],
+   "hints": {
+    "category": "Lunch, Side dish",
+    "cuisine": "Moroccan",
+    "keywords": "Josh Eagleton, 30-60 minutes, 4 servings, 400 kcal or less, All your five a day, Bean salad, Beans, Butternut squash",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-simple-seafood-chowder",
+   "title": "Simple seafood chowder",
+   "source": "BBC Good Food",
+   "author": "Lulu Grimes",
+   "url": "https://www.bbcgoodfood.com/recipes/simple-seafood-chowder",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/seafood_chowder-be84c14.jpg?resize=500,454",
+   "description": "A chunky, creamy soup with salmon and smoked haddock, mixed shellfish and potatoes - a hearty meal",
+   "servings": 4,
+   "totalTime": 40,
+   "ingredients": [
+    "1 tbsp vegetable oil",
+    "1 large onion chopped",
+    "100g streaky bacon chopped",
+    "1 tbsp plain flour",
+    "600ml fish stock made from 1 fish stock cube",
+    "225g new potato halved",
+    "pinch mace",
+    "pinch cayenne pepper",
+    "300ml milk",
+    "320g pack fish pie mix (salmon, haddock and smoked haddock)",
+    "4 tbsp single cream",
+    "250g pack cooked mixed shellfish",
+    "small bunch parsley chopped",
+    "crusty bread to serve"
+   ],
+   "nutrition": {
+    "kcal": 422,
+    "protein": 41,
+    "carbs": 21,
+    "fat": 19,
+    "saturates": 6,
+    "fibre": 4,
+    "sugar": 9,
+    "salt": 2.3
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "American",
+   "tags": [
+    "budget",
+    "calamari",
+    "chunky soup",
+    "cockles",
+    "creamy soup"
+   ],
+   "hints": {
+    "category": "Dinner, Main course",
+    "cuisine": "American",
+    "keywords": "Budget, Calamari, Chunky soup, Cockles, Creamy soup, Elaine griffiths, Fish soup, Fish stew"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-one-pan-cod-red-shrimp",
+   "title": "One-pan cod & red shrimp",
+   "source": "BBC Good Food",
+   "author": "Sara Buenfeld",
+   "url": "https://www.bbcgoodfood.com/recipes/one-pan-cod-red-shrimp",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2023/12/One-pan-cod-and-red-shrimp-5cd0eec.jpg?resize=768,713",
+   "description": "Stew chunks of cod with wild red shrimp to make a moreish, low-fat dinner. White fish is an important source of iodine, which is needed for a healthy metabolism",
+   "servings": 2,
+   "totalTime": 55,
+   "ingredients": [
+    "2 tbsp rapeseed oil",
+    "250g baby potatoes sliced",
+    "1 large orange pepper deseeded and cut into chunks",
+    "1 bay leaf",
+    "1 leek trimmed and thinly sliced",
+    "2 large garlic cloves thinly sliced",
+    "200g pack passata",
+    "200ml vegetable stock made with 1 tsp vegetable bouillon powder",
+    "10g flat-leaf parsley chopped",
+    "280g pack cod loin cut into 6 large chunks",
+    "100g frozen wild red shrimp defrosted and peeled",
+    "100g fine trimmed green beans halved"
+   ],
+   "nutrition": {
+    "kcal": 440,
+    "protein": 41,
+    "carbs": 33,
+    "fat": 14,
+    "saturates": 1,
+    "fibre": 10,
+    "sugar": 13,
+    "salt": 1.3
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "fish",
+   "cuisine": "Other",
+   "tags": [
+    "cod",
+    "goodhealth",
+    "hdp",
+    "hdpwinter2024"
+   ],
+   "hints": {
+    "category": "Dinner",
+    "keywords": "BBC Good Food healthy diet plan, Cod, goodhealth, HDP, hdpwinter2024, healthy diet plan, Shrimp, White fish"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-antipasti-salmon",
+   "title": "Antipasti salmon",
+   "source": "BBC Good Food",
+   "author": "Cassie Best",
+   "url": "https://www.bbcgoodfood.com/recipes/antipasti-salmon",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2020/08/antipasta-salmon-3c5c715.jpg?resize=440,400",
+   "description": "Turn a side of salmon into a gorgeous centrepiece with just a few Mediterranean antipasti ingredients. Bake in the oven or cook on the barbecue for a great summer dish",
+   "servings": 4,
+   "totalTime": 40,
+   "ingredients": [
+    "100g sundried tomatoes in oil, drained and finely chopped",
+    "small handful of basil finely chopped, plus a few whole basil leaves",
+    "small handful of dill finely chopped, plus a few dill fronds to serve",
+    "2 tbsp capers drained and rinsed",
+    "2 garlic cloves crushed",
+    "1 lemon zested and sliced",
+    "150g butter softened",
+    "600g side of salmon descaled and pin bones removed",
+    "3 tbsp pitted black olives",
+    "100g griddled artichoke hearts, drained and roughly chopped"
+   ],
+   "nutrition": {
+    "kcal": 470,
+    "protein": 24,
+    "carbs": 9,
+    "fat": 37,
+    "saturates": 16,
+    "fibre": 4,
+    "sugar": 7,
+    "salt": 1.5
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "fish",
+   "cuisine": "Mediterranean",
+   "tags": [
+    "antipasti",
+    "barbecue",
+    "cassie best",
+    "indulgent",
+    "mediterranean"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Main course, Supper",
+    "keywords": "Antipasti, Barbecue, Cassie Best, Indulgent, Mediterranean, Omega 3, Salmon, Summer",
+    "cuisineHint": "Mediterranean"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-prawn-orzo-saganaki-style",
+   "title": "Prawn orzo saganaki-style",
+   "source": "BBC Good Food",
+   "author": "Ailsa Burt",
+   "url": "https://www.bbcgoodfood.com/recipes/prawn-orzo-saganaki-style",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2023/08/Prawn-orzo-saganaki-style-1aa63a9.jpg?resize=768,713",
+   "description": "Bring a splash of sunshine to your table with this orzo recipe, inspired by Greek saganaki, a recipe named after the dish in which it’s traditionally made",
+   "servings": 4,
+   "totalTime": 25,
+   "ingredients": [
+    "2 tbsp olive oil",
+    "1 large onion finely chopped",
+    "5 garlic cloves finely chopped",
+    "1 tsp chilli flakes (optional)",
+    "2 tsp dried oregano",
+    "2 tbsp tomato purée",
+    "200ml white wine",
+    "2 x 400g can cherry tomatoes",
+    "300g orzo",
+    "500ml hot chicken stock",
+    "350g raw king prawns",
+    "small handful of parsley finely chopped",
+    "50g feta crumbled",
+    "½ lemon cut into wedges",
+    "4 slices (90g) ciabatta toasted"
+   ],
+   "nutrition": {
+    "kcal": 445,
+    "protein": 27,
+    "carbs": 56,
+    "fat": 7,
+    "saturates": 3,
+    "fibre": 7,
+    "sugar": 14,
+    "salt": 2.03
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Greek",
+   "tags": [
+    "feta",
+    "king prawns",
+    "orzo",
+    "saganaki"
+   ],
+   "hints": {
+    "category": "Dinner",
+    "cuisine": "Greek",
+    "keywords": "Feta, King prawns, Orzo, saganaki",
+    "cuisineHint": "Greek"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "bbc-chinese-style-hotpot",
+   "title": "Chinese hotpot",
+   "source": "BBC Good Food",
+   "author": "Ching-He Huang",
+   "url": "https://www.bbcgoodfood.com/recipes/chinese-style-hotpot",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/30/2025/02/ChineseHotpot-9bf5e5d.jpg?resize=768,713",
+   "description": "Fill a cooking pot with broth, spiced with Sichuan pepper and chilli, then invites guests to poach their choice of ingredients in it – prawns, steak, tofu and chicken all work well",
+   "servings": 8,
+   "totalTime": 70,
+   "ingredients": [
+    "300g tiger prawns peeled and deveined, head and tail left on",
+    "250g beef sirloin excess fat removed and thinly sliced",
+    "300g smoked tofu drained and cut into 1 inch cubes",
+    "300g pork fillet sinew removed, thinly sliced",
+    "4 skinless, boneless chicken thighs sliced to strips",
+    "300g assorted seafood (we used scallops, fish balls and squid rings)",
+    "400g assorted vegetables (we used pak choi, Chinese cabbage, long-stem broccoli, carrots and red peppers), chopped",
+    "300g assorted mushrooms (we used oyster, chestnut, button, shiitake and wood ear fungus), halved or torn into large pieces",
+    "200g bean curd skin",
+    "400g assorted noodles (we used mung bean, vermicelli rice noodles, egg noodles)",
+    "2 tbsp rapeseed oil",
+    "3-4 dried long ‘chao tian jiao’ chillies",
+    "30g Sichuan peppercorns",
+    "1 tbsp chilli bean sauce",
+    "1.7l chicken or vegetable stock hot",
+    "6 dried Chinese mushrooms",
+    "1 star anise",
+    "small handful of dried tangerine peel (optional)",
+    "50ml chilli oil",
+    "5cm piece ginger peeled and sliced",
+    "½ Chinese cabbage washed, leaves separated, sliced into 2.5cm thick pieces",
+    "3 spring onions sliced at an angle",
+    "2 tbsp low-sodium light soy sauce",
+    "1 tbsp satay sauce",
+    "1 tbsp black rice vinegar",
+    "1 tsp toasted sesame oil",
+    "1 tsp garlic crushed",
+    "1 tsp ginger grated",
+    "1 tbsp coriander finely chopped",
+    "2 spring onions finely sliced",
+    "1 egg yolk (optional)",
+    "1 tsp toasted white sesame seeds",
+    "1 tsp garlic crushed",
+    "2 spring onions finely chopped",
+    "2 tbsp low-sodium light soy sauce",
+    "2 tbsp black rice vinegar",
+    "1 tbsp toasted sesame oil"
+   ],
+   "nutrition": {
+    "kcal": 739,
+    "protein": 64,
+    "carbs": 47,
+    "fat": 30,
+    "saturates": 6,
+    "fibre": 11,
+    "sugar": 7,
+    "salt": 4.23
+   },
+   "nutritionSource": "BBC Good Food",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Chinese",
+   "tags": [
+    "chinese",
+    "chinese banquet",
+    "chinese broth",
+    "hotpot",
+    "hotpot recipes"
+   ],
+   "hints": {
+    "category": "Dinner",
+    "cuisine": "Chinese",
+    "keywords": "Chinese, Chinese banquet, Chinese broth, Hotpot, Hotpot recipes",
+    "cuisineHint": "Chinese"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-nigerian-style-roast-lamb",
+   "title": "Nigerian-style roast lamb",
+   "source": "olive",
+   "author": "Jess Edun, Jo Edun",
+   "url": "https://www.olivemagazine.com/recipes/entertain/nigerian-style-roast-lamb/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2025/03/SweetPepperRoastedLambpreview-1533427.jpg?resize=768,1152",
+   "description": "Slow-cooked, juicy lamb that melts in your mouth. Best served piping hot with jollof rice or roast potatoes, or both!",
+   "servings": 6,
+   "totalTime": 210,
+   "ingredients": [
+    "1 lemon halved",
+    "1 large lamb leg",
+    "50ml olive oil",
+    "5 tbsp paprika",
+    "4 tbsp curry powder (hot, medium or mild, depending on your preference)",
+    "2 tbsp ground cumin",
+    "3 tbsp ground cinnamon",
+    "4 tbsp Jumbo Chicken Stock powder (adjust to taste)",
+    "5 tbsp garlic powder",
+    "1 tbsp ground turmeric",
+    "1 large Spanish onion or 3 medium white onions finely diced",
+    "400g tin of plum tomatoes",
+    "1-2 Scotch Bonnet chillies",
+    "4 large garlic cloves",
+    "4 large red Romano peppers chopped",
+    "2 tbsp vegetable oil",
+    "2½cm piece of ginger grated",
+    "2 tbsp tomato purée",
+    "4 tbsp honey (we like it sweet but you can adjust this to your preference)",
+    "finely chopped parsley to serve"
+   ],
+   "nutrition": {
+    "kcal": 824,
+    "protein": 61,
+    "carbs": 27,
+    "fat": 49,
+    "saturates": 14,
+    "fibre": 13,
+    "sugar": 20,
+    "salt": 6.2
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Indian",
+   "tags": [],
+   "hints": {
+    "category": "Dinner, Lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-chicken-kyiv-salad",
+   "title": "Chicken kyiv salad",
+   "source": "olive",
+   "author": "Lulu Grimes",
+   "url": "https://www.olivemagazine.com/recipes/meat-and-poultry/chicken-kyiv-salad/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2024/07/CHICKEN-KIEV463L1-86973a4.gif?resize=768,698",
+   "description": "Use shop-bought shortcuts to create this flavour-packed warm salad. Breaded chicken saves making croutons and the garlic butter adds an extra punch",
+   "servings": 2,
+   "totalTime": 35,
+   "ingredients": [
+    "2 chicken kyivs (we used M&S)",
+    "1 large head cos lettuce",
+    "caesar salad dressing (we used Ocado)",
+    "parmesan to serve"
+   ],
+   "nutrition": {
+    "kcal": 585,
+    "protein": 30.2,
+    "carbs": 21,
+    "fat": 40.3,
+    "saturates": 12.9,
+    "fibre": 8.6,
+    "sugar": 8.8,
+    "salt": 1.9
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Other",
+   "tags": [
+    "easy wins"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Main course",
+    "keywords": "easy wins",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-buddha-bowl-salad",
+   "title": "Vegan buddha bowl",
+   "source": "olive",
+   "author": "",
+   "url": "https://www.olivemagazine.com/recipes/vegan/buddha-bowl-salad/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2018/01/OLI0218-Healthy-MonsterSalad_020309-89240d9.jpg?resize=768,1025",
+   "description": "Check out this low calorie vegan buddha bowl. This bright and colourful bowl of goodness is a super easy way to get some nutritional balance into your day",
+   "servings": 4,
+   "totalTime": 45,
+   "ingredients": [
+    "½ small red cabbage shredded",
+    "3 tbsp red wine vinegar",
+    "1 tbsp caster sugar",
+    "8 small carrots halved or quartered lengthways",
+    "3 tbsp pomegranate molasses",
+    "2 tbsp olive oil",
+    "1 small cauliflower broken into little florets",
+    "2 tsp ground turmeric",
+    "250g pack ready-cooked barley or freekeh",
+    "½ lemon",
+    "a good handful rocket",
+    "2 tbsp tahini",
+    "½ clove garlic crushed",
+    "4 tbsp vegan yogurt",
+    "½ lemon juiced",
+    "½ tsp cumin seeds toasted"
+   ],
+   "nutrition": {
+    "kcal": 347,
+    "protein": 10.6,
+    "carbs": 45.3,
+    "fat": 11.3,
+    "saturates": 2.2,
+    "fibre": 11,
+    "sugar": 18.1,
+    "salt": 0.3
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Middle Eastern",
+   "tags": [
+    "barley",
+    "cauliflower",
+    "healthy",
+    "joyful january",
+    "pomegranate seeds"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Side dishes, Starter",
+    "keywords": "Barley, Cauliflower, healthy, Joyful January, Pomegranate seeds, Red cabbage, Rocket, Tahini"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-prawn-caesar-salad",
+   "title": "Prawn caesar salad",
+   "source": "olive",
+   "author": "Nadine Brown",
+   "url": "https://www.olivemagazine.com/recipes/fish-and-seafood/prawn-caesar-salad/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2023/05/PrawnSaladCoverV2preview-aadf082.jpg?resize=768,1152",
+   "description": "Swap chicken for prawns for a caesar salad with a more summery feel",
+   "servings": 4,
+   "totalTime": 35,
+   "ingredients": [
+    "100g ciabatta loaf crusts removed",
+    "2 tbsp olive oil plus 2 tsp",
+    "1 egg yolk",
+    "3 anchovy fillets",
+    "25g parmesan grated",
+    "1 tsp white wine vinegar",
+    "2 garlic cloves crushed",
+    "130ml good-quality extra-virgin olive oil",
+    "10g basil leaves torn",
+    "5g flat-leaf parsley leaves",
+    "1 tbsp lemon juice, 1 tsp lemon zest plus wedges to serve",
+    "20g raw tiger prawns peeled and deveined, leaving tails intact",
+    "1 Romaine lettuce head outer leaves discarded"
+   ],
+   "nutrition": {
+    "kcal": 308,
+    "protein": 19.4,
+    "carbs": 14.5,
+    "fat": 18.2,
+    "saturates": 3.5,
+    "fibre": 4.3,
+    "sugar": 2.7,
+    "salt": 1.9
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "fish",
+   "cuisine": "Other",
+   "tags": [
+    "anchovy fillets",
+    "basil leaves",
+    "ciabatta",
+    "egg yolk",
+    "extra-virgin olive oil"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "keywords": "anchovy fillets, basil leaves, Ciabatta, egg yolk, extra-virgin olive oil, flat-leaf parsley, garlic cloves, lemon juice",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-chicken-burrito-bowl",
+   "title": "Chicken burrito bowl",
+   "source": "olive",
+   "author": "Janine Ratcliffe",
+   "url": "https://www.olivemagazine.com/recipes/meat-and-poultry/chicken-burrito-bowl/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2022/09/chicken-burrito-bowl-2d56799.jpg?resize=768,698",
+   "description": "This easy chicken burrito bowl is ideal for meal-prepping – it keeps well overnight in the fridge and is packed with veg",
+   "servings": 2,
+   "totalTime": 45,
+   "ingredients": [
+    "1 red onion thinly sliced",
+    "1 tbsp red wine vinegar",
+    "¼ tsp caster sugar",
+    "350g chicken breast",
+    "½ tbsp fajita seasoning (we used Bart’s/Schwartz)",
+    "½ tbsp olive oil",
+    "1 red pepper deseeded and thinly sliced",
+    "150g brown rice",
+    "400g black beans drained",
+    "½ lime juiced",
+    "2 tbsp coriander leaves finely chopped",
+    "160g sweetcorn",
+    "1 ripe avocado thinly sliced",
+    "2 tbsp reduced-fat sour cream"
+   ],
+   "nutrition": {
+    "kcal": 858,
+    "protein": 60.3,
+    "carbs": 91.6,
+    "fat": 23.6,
+    "saturates": 5.4,
+    "fibre": 19.4,
+    "sugar": 14.3,
+    "salt": 0.7
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Mexican",
+   "tags": [
+    "black beans",
+    "burrito",
+    "chicken breasts"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "cuisine": "Mexican",
+    "keywords": "Black beans, burrito, chicken breasts",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-jackfruit-tacos",
+   "title": "Jackfruit tacos",
+   "source": "olive",
+   "author": "Amanda James",
+   "url": "https://www.olivemagazine.com/recipes/vegan/jackfruit-tacos/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2019/12/Jackfruit-tacos-a18e128-scaled.jpg?resize=768,413",
+   "description": "Smoked paprika jackfruit tacos, served with homemade tomato salsa and plenty of chilli sauce... they’re the perfect party food whether you’re vegan or just going meat-free for the night!",
+   "servings": 4,
+   "totalTime": 35,
+   "ingredients": [
+    "3 tbsp vegetable oil",
+    "2 onions thinly sliced",
+    "1 red pepper sliced",
+    "1 yellow pepper sliced",
+    "2 cloves garlic crushed",
+    "1 tsp cumin seeds",
+    "2 tsp smoked paprika",
+    "1 tsp mild chilli powder",
+    "400g tin jackfruit drained and chopped into bite-size pieces or shredded",
+    "100g cherry tomatoes quartered",
+    "2 spring onions sliced on the diagonal",
+    "a small bunch coriander roughly chopped, plus extra to serve",
+    "1 lime juiced",
+    "6 corn tortillas warmed",
+    "1 avocado sliced",
+    "a small bunch coriander leaves picked",
+    "lime wedges",
+    "chilli sauce"
+   ],
+   "nutrition": {
+    "kcal": 531,
+    "protein": 11.3,
+    "carbs": 68.8,
+    "fat": 24.3,
+    "saturates": 5.1,
+    "fibre": 11.2,
+    "sugar": 10.9,
+    "salt": 1.1
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Mexican",
+   "tags": [
+    "smoked paprika"
+   ],
+   "hints": {
+    "keywords": "Smoked paprika"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-multivitamin-gut-nourish-bowl",
+   "title": "Multivitamin gut-nourish bowl",
+   "source": "olive",
+   "author": "",
+   "url": "https://www.olivemagazine.com/recipes/healthy/multivitamin-gut-nourish-bowl/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2025/01/TheGutGutNourishBowl0017preview-19896a8.jpg?resize=768,1000",
+   "description": "This beautiful, diverse, high-fibre and high-protein recipe is quite literally a bowl of vitamins and minerals that work simultaneously to nourish your gut and feed your hormones",
+   "servings": 2,
+   "totalTime": 45,
+   "ingredients": [
+    "1 small/medium butternut squash",
+    "1 tbsp extra-virgin olive oil",
+    "1 tbsp za’atar",
+    "pinch of dried chilli flakes (optional)",
+    "2 handfuls of spinach",
+    "2 small handfuls of rocket",
+    "1 Romano pepper",
+    "1 avocado",
+    "big handful of cherry tomatoes halved",
+    "¼ red onion thinly sliced",
+    "120g tin of tuna in olive oil",
+    "handful of crushed walnuts",
+    "2 tbsp pomegranate seeds",
+    "handful of parsley chopped",
+    "3 tbsp extra-virgin olive oil",
+    "1 tsp dijon mustard",
+    "1 tsp white wine vinegar",
+    "2 tsp maple syrup or raw honey"
+   ],
+   "nutrition": {
+    "kcal": 665,
+    "protein": 20.5,
+    "carbs": 29.2,
+    "fat": 48.8,
+    "saturates": 7.6,
+    "fibre": 13.3,
+    "sugar": 20.9,
+    "salt": 0.8
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "fish",
+   "cuisine": "Other",
+   "tags": [
+    "gluten free"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "keywords": "gluten free",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-celeriac-steak-with-mash-and-gochujang-sauce",
+   "title": "Celeriac steak with mash and gochujang sauce",
+   "source": "olive",
+   "author": "Richard Makin",
+   "url": "https://www.olivemagazine.com/recipes/vegan/celeriac-steak-with-mash-and-gochujang-sauce/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2020/10/celeriac-steak-8783de8.jpg?resize=768,698",
+   "description": "Slow-roasted celeriac has a wonderful ‘meaty’ bite and a unique mellow flavour. Spicy Korean gochujang lifts this umami celeriac steak to the next level",
+   "servings": 4,
+   "totalTime": 60,
+   "ingredients": [
+    "800g celeriac",
+    "(check it's vegan) 120ml red wine",
+    "80ml olive oil",
+    "1 tbsp liquid smoke or smoked paprika",
+    "60ml soy sauce",
+    "1½ tbsp maple syrup",
+    "½ tsp dried thyme",
+    "tbsp black peppercorns coarsely cracked with a pestle and mortar to make ½ tbsp",
+    "750g Maris Piper potatoes peeled and halved",
+    "55g vegan butter",
+    "50ml soy milk",
+    "1 tbsp gochujang",
+    "80ml soy milk"
+   ],
+   "nutrition": {
+    "kcal": 517,
+    "protein": 7.4,
+    "carbs": 41.8,
+    "fat": 30,
+    "saturates": 5,
+    "fibre": 13.9,
+    "sugar": 12.3,
+    "salt": 2.8
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Korean",
+   "tags": [
+    "celeriac",
+    "gochujang"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "cuisine": "Korean",
+    "keywords": "Celeriac, Gochujang"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-slow-roast-tomato-pasta-sauce",
+   "title": "Tomato pasta sauce",
+   "source": "olive",
+   "author": "Adam Bush",
+   "url": "https://www.olivemagazine.com/recipes/family/slow-roast-tomato-pasta-sauce/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2020/08/OliveSeasonal_TomSauce_1_preview-a38aaa6.jpg?resize=768,1159",
+   "description": "Ripe tomatoes, garlic, decent extra-virgin olive oil, fresh basil and a little black pepper is all you need to make a rich slow-roast spaghetti sauce",
+   "servings": 4,
+   "totalTime": 90,
+   "ingredients": [
+    "750g ripe tomatoes halved",
+    "6 cloves garlic skin on",
+    "4 tbsp extra-virgin olive oil",
+    "1tsp black peppercorns ground to make 1⁄2 tsp",
+    "400g spaghetti",
+    "a handful of leaves basil"
+   ],
+   "nutrition": {
+    "kcal": 504,
+    "protein": 13.5,
+    "carbs": 80.7,
+    "fat": 12.3,
+    "saturates": 1.9,
+    "fibre": 6.5,
+    "sugar": 7.8,
+    "salt": 0.1
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Italian",
+   "tags": [
+    "spaghetti"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "cuisine": "Italian",
+    "keywords": "Spaghetti",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-sweet-potato-soup",
+   "title": "Sweet potato soup",
+   "source": "olive",
+   "author": "Vicki Smallwood",
+   "url": "https://www.olivemagazine.com/recipes/one-pots/sweet-potato-soup/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2022/11/Sweet-potato-soup-11dcbb7.jpg?resize=768,1152",
+   "description": "Enjoy this silky smooth, versatile vegetarian soup as a weekday dinner, warming lunch or dinner party starter. Dunk with a crispy ciabatta, for contrasting texture",
+   "servings": 4,
+   "totalTime": 45,
+   "ingredients": [
+    "2 tbsp olive oil",
+    "1 onion chopped",
+    "700g sweet potatoes peeled and cut into chunks",
+    "1 litre vegetable stock made using 2 stock cubes"
+   ],
+   "nutrition": {
+    "kcal": 228,
+    "protein": 2.8,
+    "carbs": 36.2,
+    "fat": 6.6,
+    "saturates": 1,
+    "fibre": 6.1,
+    "sugar": 21.1,
+    "salt": 1.6
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Other",
+   "tags": [
+    "soups",
+    "sweet potato"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch, Starter",
+    "keywords": "Soups, Sweet potato",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-tavern-style-pizza",
+   "title": "Tavern-style pizza",
+   "source": "olive",
+   "author": "Janine Ratcliffe",
+   "url": "https://www.olivemagazine.com/recipes/family/tavern-style-pizza/",
+   "image": "https://images.production.immediate.co.uk/volatile/sites/2/2026/08/Chicago-Pizzapreview-a9b18fd.jpg?resize=768,1025",
+   "description": "Chicago is famous for its deep-dish style but this giant sharing bar pizza is also a firm favourite in the city",
+   "servings": 4,
+   "totalTime": 35,
+   "ingredients": [
+    "350g strong white bread flour",
+    "1 tsp caster sugar",
+    "1 tsp fast-action dried yeast",
+    "4-6 tbsp pasta sauce (we used Mutti tomato pasta sauce with chilli)",
+    "50g parmesan finely grated",
+    "90g pepperoni",
+    "100g Italian-style sausage or any herby garlicky sausage skins removed",
+    "½ tsp fennel seeds crushed",
+    "pinch of chilli flakes (optional)",
+    "4 tbsp giardiniera (pickled vegetables) drained and chopped",
+    "250g block of mozzarella sliced"
+   ],
+   "nutrition": {
+    "kcal": 734,
+    "protein": 37,
+    "carbs": 71,
+    "fat": 32,
+    "saturates": 16,
+    "fibre": 4,
+    "sugar": 3,
+    "salt": 4.6
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "American",
+   "tags": [],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "cuisine": "American"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-gigantes-with-spinach-and-chard",
+   "title": "Gigantes with spinach and chard",
+   "source": "olive",
+   "author": "Carolina Doriti",
+   "url": "https://www.olivemagazine.com/recipes/vegan/gigantes-with-spinach-and-chard/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2023/03/Gigantes-with-spinach-and-chard-3352c3f.jpg?resize=768,845",
+   "description": "Try this vegan Greek traybake where butter beans (gigantes), spinach and chard are cooked in olive oil, lemon juice and herbs. Gigantes are popular in Greece and mostly grown in the stunning lake regions of Prespes and Kastoria",
+   "servings": 4,
+   "totalTime": 145,
+   "ingredients": [
+    "250g dried butter beans",
+    "1 bay leaf",
+    "250ml olive oil plus 3 tbsp",
+    "1 large onion roughly chopped",
+    "1 leek halved lengthways and thinly sliced",
+    "200g fennel bulb roughly chopped",
+    "1 tsp ground coriander",
+    "2 garlic cloves crushed",
+    "5 spring onions chopped",
+    "500g spinach trimmed and roughly chopped",
+    "200g Swiss chard trimmed and roughly chopped",
+    "juice of 1 lemon",
+    "2 tbsp chopped dill",
+    "2 tbsp flat leaf parsley"
+   ],
+   "nutrition": {
+    "kcal": 916,
+    "protein": 18.1,
+    "carbs": 37.6,
+    "fat": 73.1,
+    "saturates": 10.4,
+    "fibre": 17.5,
+    "sugar": 8.4,
+    "salt": 0.5
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Greek",
+   "tags": [
+    "bay leaf",
+    "cook like a local",
+    "dried butter beans",
+    "fennel bulb",
+    "flat-leaf parsley"
+   ],
+   "hints": {
+    "category": "Dinner",
+    "cuisine": "Greek",
+    "keywords": "Bay leaf, Cook Like A Local, dried butter beans, fennel bulb, flat-leaf parsley, garlic cloves, ground coriander, leek"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-fatteh-salad",
+   "title": "Fatteh (crispy pitta, chickpea and yogurt salad)",
+   "source": "olive",
+   "author": "Linzi Pucino",
+   "url": "https://www.olivemagazine.com/recipes/vegetarian/fatteh-salad/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2023/05/Fatteh-79fd44a.jpg?resize=768,1024",
+   "description": "Toss crunchy, golden pitta, crisp chickpeas and walnuts together in a tahini yogurt dressing then top with pomegranate, herbs and sumac to create this Middle Eastern salad",
+   "servings": 6,
+   "totalTime": 50,
+   "ingredients": [
+    "2 tbsp tahini",
+    "juice of half a lemon",
+    "300g natural yogurt",
+    "1 large garlic clove finely crushed",
+    "540g jar of chickpeas",
+    "3 tbsp ghee melted",
+    "2 tsp smoked paprika",
+    "1 tsp sumac plus extra to serve",
+    "¼ tsp cayenne pepper",
+    "2 wholemeal pittas torn into chunks",
+    "75g mixed unsalted nuts",
+    "2 tbsp flat-leaf parsley, leaves only roughly chopped",
+    "2 tbsp mint, leaves only roughly chopped",
+    "2 tbsp pomegranate seeds"
+   ],
+   "nutrition": {
+    "kcal": 354,
+    "protein": 12.3,
+    "carbs": 23.8,
+    "fat": 21.9,
+    "saturates": 6.7,
+    "fibre": 6.3,
+    "sugar": 5.8,
+    "salt": 0.3
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Middle Eastern",
+   "tags": [
+    "cayenne pepper",
+    "chickpeas",
+    "flat-leaf parsley",
+    "garlic clove",
+    "ghee"
+   ],
+   "hints": {
+    "category": "Dinner, Lunch",
+    "cuisine": "Egyptian",
+    "keywords": "cayenne pepper, Chickpeas, flat-leaf parsley, garlic clove, ghee, Lemons, Mint, natural yogurt",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-quick-quinoa-and-black-bean-chilli",
+   "title": "Quinoa and black bean chilli",
+   "source": "olive",
+   "author": "Anna Glover",
+   "url": "https://www.olivemagazine.com/recipes/vegan/quick-quinoa-and-black-bean-chilli/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2017/06/veganchilli-0676165.jpg?resize=768,1026",
+   "description": "Try our quick and easy vegan chilli. This quinoa and black bean chilli recipe is high in protein, low calorie and vegan – but still tastes impossibly creamy",
+   "servings": 4,
+   "totalTime": 50,
+   "ingredients": [
+    "1 onion chopped",
+    "2 cloves garlic crushed",
+    "1 red chilli chopped",
+    "olive oil spray",
+    "2 tsp ground cumin",
+    "1 tsp hot smoked paprika",
+    "1/2 tsp (optional) chilli powder",
+    "200g quinoa rinsed and drained",
+    "600ml vegetable stock",
+    "400g tin chopped tomatoes",
+    "400g tin black beans rinsed and drained",
+    "1 small avocado sliced",
+    "coriander leaves to serve"
+   ],
+   "nutrition": {
+    "kcal": 343,
+    "protein": 15.2,
+    "carbs": 44.3,
+    "fat": 8.8,
+    "saturates": 1.4,
+    "fibre": 12.8,
+    "sugar": null,
+    "salt": 0.8
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Mexican",
+   "tags": [
+    "black beans",
+    "chilli",
+    "quinoa",
+    "storecupboard",
+    "students"
+   ],
+   "hints": {
+    "category": "Dinner",
+    "keywords": "Black beans, Chilli, Quinoa, Storecupboard, Students"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "olive-healthy-beans-on-toast",
+   "title": "Healthy beans on toast",
+   "source": "olive",
+   "author": "Nadine Brown",
+   "url": "https://www.olivemagazine.com/recipes/vegetarian/healthy-beans-on-toast/",
+   "image": "https://images.immediate.co.uk/production/volatile/sites/2/2021/10/Olive_Everyday_Healthy_Ezme_Beans_on_Toast_DW-15b3164.jpg?resize=768,1024",
+   "description": "Ezme is a condiment flavour bomb – juicy tomatoes, sweet peppers, chilli heat and tangy pomegranate molasses, with the freshness of herbs, too. Perfect dolloped into dips, added to salads or, in this case, stirred into pulses for baked beans with a twist",
+   "servings": 4,
+   "totalTime": 15,
+   "ingredients": [
+    "400g tin chopped tomatoes",
+    "1tbsp tomato purée",
+    "40g Belazu Ezme Paste",
+    "½tsp ground cumin",
+    "1tsp smoked paprika",
+    "1tsp runny honey",
+    "1tsp worcestershire sauce (or vegetarian alternative)",
+    "2 butter beans drained",
+    "lemon zested",
+    "4 wholemeal sourdough toast",
+    "4tbsp greek yogurt",
+    "flat-leaf parsley to garnish"
+   ],
+   "nutrition": {
+    "kcal": 374,
+    "protein": null,
+    "carbs": 47.5,
+    "fat": 9.9,
+    "saturates": 3.8,
+    "fibre": 11.5,
+    "sugar": 11.3,
+    "salt": null
+   },
+   "nutritionSource": "olive",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "diet": "fish",
+   "cuisine": "British",
+   "tags": [
+    "beans",
+    "healthy",
+    "high fibre",
+    "low calorie",
+    "nourish"
+   ],
+   "hints": {
+    "category": "Breakfast and brunch, Lunch",
+    "keywords": "Beans, healthy, high fibre, Low calorie, Nourish",
+    "meal": "lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-caribbean-chickpea-curry-with-coconut-rice",
+   "title": "Caribbean-Inspired Chickpea Curry",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/caribbean-chickpea-curry-with-coconut-rice/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/caribbean-chickpea-curry-179c5ba8-de31-4396-b446-94f3dab88831_s900x0_c1804x1054_l0x813.jpg",
+   "description": "A delicious, easy-to-follow vegetarian recipe for Caribbean-inspired chickpea and vegetable curry served with a fragrant coconut rice. Make this warming and satisfying dish on a weekend, with plenty left over for busy weeknights.",
+   "servings": 4,
+   "totalTime": 50,
+   "ingredients": [
+    "2 tbsp coconut oil",
+    "1 large onion",
+    "1 red (bell) pepper, deseeded and chopped",
+    "3 garlic cloves, crushed",
+    "2.5cm/1in piece fresh root ginger, peeled and diced",
+    "1 red chilli, diced",
+    "2 tbsp curry paste",
+    "1 small bunch coriander (cilantro)",
+    "3 sweet potatoes, peeled and cut into chunks",
+    "1 x 400g/14oz can chickpeas, rinsed and drained",
+    "350g/12oz cherry or baby plum tomatoes, halved",
+    "240ml/8fl oz (1 cup) vegetable stock",
+    "300ml/½ pint (1¼ cups) reduced-fat coconut milk",
+    "450g/1lb spinach, washed and trimmed",
+    "Juice of 1 lime",
+    "Salt and freshly ground black pepper",
+    "1 tbsp olive oil",
+    "1 onion, chopped",
+    "225g/8oz (1 cup) long-grain rice (dry weight)",
+    "480ml/16fl oz (2 cups) vegetable stock",
+    "300ml/½ pint (1¼ cups) coconut milk",
+    "A good pinch salt"
+   ],
+   "nutrition": {
+    "kcal": 947,
+    "protein": 23.1,
+    "carbs": 121,
+    "fat": 42.1,
+    "saturates": 24.8,
+    "fibre": 17.5,
+    "sugar": 20.3,
+    "salt": 2.2
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Caribbean",
+   "tags": [
+    "chickpea",
+    "curry",
+    "caribbean"
+   ],
+   "hints": {
+    "cuisine": "Caribbean",
+    "keywords": "Vegetarian, Chickpea, Curry, Dinner, Caribbean, Batch cooking, Family Friendly, Freezer Friendly"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-spicy-shot-with-orange-cayenne-and-honey",
+   "title": "Spicy Shot with Orange, Cayenne and Honey",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/spicy-shot-with-orange-cayenne-and-honey/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2026/12/Drink-Up-4-SpicyOrangeGingerShot-1.jpg",
+   "description": "Make your own ginger shots at home with this easy recipe. This blend contains orange juice, honey for sweetness and cayenne pepper for an added kick.",
+   "servings": 4,
+   "totalTime": null,
+   "ingredients": [
+    "50 g (1¾ oz) fresh ginger root",
+    "juice from 3 oranges",
+    "zest from ½ orange",
+    "1 tsp cayenne pepper",
+    "2 tbsp honey",
+    "300 ml (10 fl oz/1¼ cups) water"
+   ],
+   "nutrition": {
+    "kcal": 37,
+    "protein": 0.4,
+    "carbs": 9,
+    "fat": 0.3,
+    "saturates": 0,
+    "fibre": 0.6,
+    "sugar": 6.4,
+    "salt": 0
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Other",
+   "tags": [
+    "healthy",
+    "ginger",
+    "honey",
+    "orange",
+    "drink"
+   ],
+   "hints": {
+    "keywords": "Healthy, Ginger, Honey, Orange, Drink, Batch cooking, Easy"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-hot-and-sour-squid-salad-with-chilli-lime-leaf-mint-and-cori",
+   "title": "Thai Spicy Squid Salad Recipe Yam Pra-Muek",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/hot-and-sour-squid-salad-with-chilli-lime-leaf-mint-and-coriander-yam-pla-muk/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/far_eastern_odyssey_4_123_img_s900x0_c2255x1316_l0x857.jpg",
+   "description": "Mouthwatering hot and sour squid, accompanied by a salad of chilli, mint, coriander and lime leaf. A yam pla muk recipe inspired by Rick Stein's Thai travels.",
+   "servings": 4,
+   "totalTime": null,
+   "ingredients": [
+    "400g medium-sized prepared squid or cuttlefish (pouches about 18cm long)",
+    "1-2 small lettuces, such as little gem or romaine, broken into pieces",
+    "2 spring onions, halved and finely shredded",
+    "Small handful each of mint and coriander leaves",
+    "3 tbsp lime juice",
+    "3 tbsp fish sauce",
+    "1 red bird’s eye chilli, thinly sliced",
+    "1 tsp palm sugar",
+    "10g garlic, finely chopped",
+    "2 fat lemongrass stalks, core finely chopped",
+    "1 kaffir lime leaf, finely shredded"
+   ],
+   "nutrition": {
+    "kcal": 36,
+    "protein": 2.1,
+    "carbs": 8.2,
+    "fat": 0.2,
+    "saturates": 0,
+    "fibre": 2,
+    "sugar": 3.1,
+    "salt": 2.6
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "fish",
+   "cuisine": "Thai",
+   "tags": [
+    "seafood",
+    "squid",
+    "salad",
+    "dinner party"
+   ],
+   "hints": {
+    "cuisine": "Thai",
+    "keywords": "Seafood, Squid, Salad, Dinner Party, Lunch, Starter, Thai, Easy"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-gratin-dauphinois",
+   "title": "Gratin Dauphinois",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/gratin-dauphinois/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/skinny_french_kitchen_2_61_img_s900x0_c2071x1209_l0x1014.jpg",
+   "description": "Enjoy this low fat alternative to the classic French side dish. This gratin potato dauphinois recipe has the same garlic and cheese flavours with fewer calories - magic.",
+   "servings": 6,
+   "totalTime": null,
+   "ingredients": [
+    "750g medium waxy potatoes (such as Charlotte), scrubbed but not peeled",
+    "500ml semi-skimmed milk",
+    "1 whole garlic bulb, cloves bashed and peeled",
+    "4 bay leaves",
+    "12 scratches nutmeg",
+    "100g Gruyère or other hard, strong cheese, finely grated",
+    "3 tbsp half-fat crème fraîche"
+   ],
+   "nutrition": {
+    "kcal": 251,
+    "protein": 10.1,
+    "carbs": 26.9,
+    "fat": 11.5,
+    "saturates": 7.1,
+    "fibre": 3.6,
+    "sugar": 5.3,
+    "salt": 0.4
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "French",
+   "tags": [
+    "cheese",
+    "potato",
+    "baking"
+   ],
+   "hints": {
+    "cuisine": "French",
+    "keywords": "Vegetarian, Cheese, Potato, Baking, Dinner, Main Course, French"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-pasta-with-feta-peppers-and-hazelnuts",
+   "title": "Pasta with Feta, Peppers and Hazelnuts",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/pasta-with-feta-peppers-and-hazelnuts/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/how_to_eat_outside_6_153_img_s1200x0.jpg",
+   "description": "A Mediterranean inspired pasta salad which makes for a colourful vegetarian main. The recipe brings together crumbly feta, sweet peppers and crunchy hazelnuts.",
+   "servings": 3,
+   "totalTime": null,
+   "ingredients": [
+    "175g dried pasta (any shape you like)",
+    "50g whole unblanched hazelnuts",
+    "3 tbsp olive oil",
+    "2 red peppers, deseeded and chopped",
+    "1 clove garlic, crushed",
+    "200g feta cheese, crumbled",
+    "50g sun-dried tomatoes, chopped",
+    "A generous handful of flat-leaf parsley, chopped",
+    "Sea salt and freshly ground black pepper"
+   ],
+   "nutrition": {
+    "kcal": 689,
+    "protein": 21.8,
+    "carbs": 58.2,
+    "fat": 41.1,
+    "saturates": 13.4,
+    "fibre": 6.5,
+    "sugar": 12.1,
+    "salt": 2.1
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Italian",
+   "tags": [
+    "cheese",
+    "hazelnut",
+    "red pepper",
+    "pasta"
+   ],
+   "hints": {
+    "cuisine": "Italian",
+    "keywords": "Vegetarian, Cheese, Hazelnut, Red pepper, Pasta, Back-to-School, Picnic Party, Summer"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-roast-leg-of-lamb-with-madeira-gravy",
+   "title": "Tender Roast Leg of Lamb with Madeira Gravy",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/roast-leg-of-lamb-with-madeira-gravy/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/bbhc-madeira-lamb-ae296f17-7e95-4835-9f37-57f048a6c408_s900x0_c2266x1324_l0x1297.jpg",
+   "description": "This recipe for roast leg of lamb, as seen on the BBC series, Britain's Best Home Cook, is infused with flavours of garlic, rosemary and lemon and perfect for a knockout Sunday lunch.",
+   "servings": 6,
+   "totalTime": null,
+   "ingredients": [
+    "2kg (4¾lb) leg of lamb, bone in",
+    "8 garlic cloves, thickly sliced",
+    "2 rosemary sprigs, leaves removed",
+    "grated zest of 1 lemon",
+    "2 tbsp olive oil",
+    "1 onion, peeled and cut into wedges",
+    "350ml (12fl oz) Madeira",
+    "600ml (1 pint) water",
+    "40g (1½oz) unsalted butter",
+    "2 tsp cornflour",
+    "sea salt and black pepper"
+   ],
+   "nutrition": {
+    "kcal": 886,
+    "protein": 60.9,
+    "carbs": 5.7,
+    "fat": 67.2,
+    "saturates": 29.2,
+    "fibre": 0.6,
+    "sugar": 1.2,
+    "salt": 0.8
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "British",
+   "tags": [
+    "lamb",
+    "roast",
+    "easter",
+    "spring",
+    "sunday roast"
+   ],
+   "hints": {
+    "keywords": "Lamb, Roast, Easter, Spring, Sunday Roast, Dinner, Lunch, Easy"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-garlic-and-balsamic-chicken-with-tomato-basil-dressing",
+   "title": "Genevieve Taylor's Garlic and Balsamic Barbecue Chicken",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/garlic-and-balsamic-chicken-with-tomato-basil-dressing/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2026/05/Genevieve-Taylor-Garlic-and-Balsamic-Chicken-with-Tomato-Basil-Dressing.jpg",
+   "description": "This delicious barbecue chicken is coated in a sticky garlic and balsamic vinegar marinade. It is perfectly complemented with a fresh tomato and basil sauce.",
+   "servings": 4,
+   "totalTime": null,
+   "ingredients": [
+    "1kg (2lb 4oz) skin-on chicken thigh fillets (start with 1.2kg/2lb 12ozbone-in thighs if you are filletingyourself)",
+    "6 garlic cloves, crushed",
+    "2 tbsp balsamic vinegar",
+    "2 tbsp olive oil",
+    "1 tbsp sea salt flakes (kosher salt)",
+    "sea salt and freshly ground black pepper",
+    "300g (10½oz) vine tomatoes",
+    "100g (3½oz) fresh basil, leaves and thinner stalks chopped",
+    "100ml (3½fl oz/generous ⅓ cup) extra virgin olive oil",
+    "½–1 lemon, juiced, to taste",
+    "1-2 tsp sugar, to taste"
+   ],
+   "nutrition": {
+    "kcal": 779,
+    "protein": 47.1,
+    "carbs": 10.6,
+    "fat": 60.4,
+    "saturates": 12.1,
+    "fibre": 2.2,
+    "sugar": 4.9,
+    "salt": 4.3
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "American",
+   "tags": [
+    "chicken",
+    "grill",
+    "barbecue"
+   ],
+   "hints": {
+    "keywords": "Chicken, Grill, Barbecue, Dinner, Lunch"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-roasted-garlic-soup",
+   "title": "Roasted Garlic Soup",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/roasted-garlic-soup/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/roasted-garlic_s900x0_c1750x1022_l0x353.jpg",
+   "description": "Looking for a tasty soup recipe? Look no further than this flavour-packed version from Soupologie, loaded with gently roasted garlic. This dish makes for the perfect lunch or dinner and is a wholesome dish to enjoy over the colder months.",
+   "servings": 3,
+   "totalTime": null,
+   "ingredients": [
+    "2 garlic bulbs (about 25 cloves, unpeeled)",
+    "1 tbsp rapeseed oil",
+    "Salt and freshly ground black pepper",
+    "2 tbsp rapeseed oil",
+    "1 large onion, chopped",
+    "1 1/2 tsp chopped fresh thyme",
+    "15 garlic cloves, peeled and chopped",
+    "850ml vegetable stock",
+    "Salt and freshly ground black pepper",
+    "Garlic oil (optional)"
+   ],
+   "nutrition": {
+    "kcal": 210,
+    "protein": 3.9,
+    "carbs": 14.9,
+    "fat": 15.8,
+    "saturates": 2.4,
+    "fibre": 1.5,
+    "sugar": 3,
+    "salt": 1.4
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Other",
+   "tags": [
+    "garlic",
+    "soup"
+   ],
+   "hints": {
+    "keywords": "Vegetarian, Garlic, Soup, Dinner, Lunch, Easy"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-yotam-ottolenghis-courgette-and-ciabatta-frittata",
+   "title": "Yotam Ottolenghi SIMPLE Courgette Frittata Bake",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/yotam-ottolenghis-courgette-and-ciabatta-frittata/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/ottolenghi-courgette-ciabatta-0eaf93bb-44bf-4597-9050-326510b9ab4d_s1200x0.jpg",
+   "description": "Add a new brunch favourite to your repertoire with Ottolenghi's easy courgette and ciabatta frittata bake. Light, fluffy and suitably indulgent for the weekend.",
+   "servings": 6,
+   "totalTime": null,
+   "ingredients": [
+    "500g ciabatta, crusts removed, roughly torn (to give you 250g)",
+    "200ml whole milk",
+    "200ml double cream",
+    "2 large garlic cloves, crushed",
+    "6 large eggs, lightly beaten",
+    "¾ tsp ground cumin",
+    "80g Parmesan, finely grated",
+    "2 medium courgettes, coarsely grated (430g)",
+    "25g basil leaves, torn",
+    "2 tbsp olive oil",
+    "salt and black pepper"
+   ],
+   "nutrition": {
+    "kcal": 575,
+    "protein": 22,
+    "carbs": 45.2,
+    "fat": 34.4,
+    "saturates": 16.3,
+    "fibre": 3.5,
+    "sugar": 7.8,
+    "salt": 1.3
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Italian",
+   "tags": [
+    "bread",
+    "courgette",
+    "egg",
+    "traybake"
+   ],
+   "hints": {
+    "cuisine": "Italian",
+    "keywords": "Bread, Courgette, Egg, Traybake, Breakfast, Brunch, Italian"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-sausage-gnocchi-and-tomato-bake",
+   "title": "Sausage, Gnocchi and Tomato Bake",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/sausage-gnocchi-and-tomato-bake/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2026/09/75871-Dinner-Sorted_Spreads_RoutingBook_LowRes_-19.jpg",
+   "description": "This cheesy gnocchi bake is a great option for a warming midweek dinner during the colder months. With sausage, spinach and tomato, it's made in one pot in just 30 minutes.",
+   "servings": 4,
+   "totalTime": 30,
+   "ingredients": [
+    "1 tbsp olive oil",
+    "6 pork sausages, cut into chunks",
+    "1 red onion, sliced",
+    "3 garlic cloves, chopped",
+    "1 courgette, chopped into chunks",
+    "1½ tsp fennel seeds",
+    "1½ tsp dried oregano",
+    "2 tbsp tomato purée",
+    "400g tin chopped tomatoes",
+    "400g gnocchi",
+    "2 handfuls spinach",
+    "60g grated cheese (cheddar or mozzarella)",
+    "Salt and black pepper"
+   ],
+   "nutrition": {
+    "kcal": 590,
+    "protein": 23.5,
+    "carbs": 51.1,
+    "fat": 31.8,
+    "saturates": 11.8,
+    "fibre": 6.8,
+    "sugar": 10.3,
+    "salt": 2.8
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Italian",
+   "tags": [
+    "calorie-counted",
+    "courgette",
+    "gnocchi",
+    "sausage",
+    "one pot"
+   ],
+   "hints": {
+    "keywords": "Calorie-counted, Courgette, Gnocchi, Sausage, One Pot, Dinner, Easy, Family Friendly"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-spinach-and-chickpea-soup-potaje-de-garbanzos-y-espinacas",
+   "title": "Spinach and Chickpea Soup (potaje de garbanzos y espinacas)",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/spinach-and-chickpea-soup-potaje-de-garbanzos-y-espinacas/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2021/08/food_of_spain_9_170_img_s900x0_c1975x1154_l0x724.jpg",
+   "description": "Potaje de garbanzos y espinacas, or spinach and chickpea soup, from The Food of Spain. This warming vegetarian soup recipe is finished with hard boiled eggs.",
+   "servings": 6,
+   "totalTime": null,
+   "ingredients": [
+    "3 medium potatoes (500g), peeled and cut into quarters",
+    "2 x 400g tins chickpeas, drained",
+    "1l vegetable or chicken stock, made with 1 stock cube",
+    "500g spinach leaves, fresh or frozen and defrosted",
+    "1 tbsp red or white wine vinegar",
+    "Salt",
+    "4 tbsp olive oil",
+    "4–5 garlic cloves, peeled",
+    "2 slices of bread (about 75g), crusts removed",
+    "1 tsp pimentón dulce or sweet paprika",
+    "1 tsp ground cumin",
+    "A pinch of ground chilli pepper or cayenne (optional)",
+    "2 hard-boiled eggs, peeled, yolks reserved and whites chopped"
+   ],
+   "nutrition": {
+    "kcal": 418,
+    "protein": 18.7,
+    "carbs": 46.1,
+    "fat": 17.1,
+    "saturates": 2.7,
+    "fibre": 11.2,
+    "sugar": 2.8,
+    "salt": 1.6
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Spanish",
+   "tags": [
+    "chickpea",
+    "spinach",
+    "soup"
+   ],
+   "hints": {
+    "cuisine": "Spanish",
+    "keywords": "Vegetarian, Chickpea, Spinach, Soup, Dinner, Lunch, Starter, Spanish"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "happyfoodie-quick-thai-okra-with-oyster-mushrooms-and-coconut-milk",
+   "title": "Rukmini Iyer Thai Okra With Mushrooms",
+   "source": "The Happy Foodie",
+   "author": "",
+   "url": "https://thehappyfoodie.co.uk/recipes/quick-thai-okra-with-oyster-mushrooms-and-coconut-milk/",
+   "image": "https://thehappyfoodie.co.uk/wp-content/uploads/2023/01/THAI_OCHRA_11491-scaled-2-683x1024.jpg",
+   "description": "Roasted in a flavourful, spicy coconut milk sauce, this easy okra dish is packed with flavour and perfect for a quick midweek meal.",
+   "servings": 2,
+   "totalTime": 40,
+   "ingredients": [
+    "250g okra",
+    "125g oyster or shiitake mushrooms",
+    "1 stick of lemongrass, broken",
+    "2 kaffir lime leaves",
+    "1 tsp sea salt",
+    "1 tbsp sesame or vegetable oil",
+    "2 cloves of garlic, grated",
+    "5cm ginger, grated",
+    "2 tbsp vegetarian tom yum paste",
+    "1 x 400ml tin of coconut milk",
+    "100ml water",
+    "soy sauce, to taste",
+    "1 red chilli, sliced",
+    "3 spring onions, sliced",
+    "quick cook noodles or rice, to serve"
+   ],
+   "nutrition": {
+    "kcal": 484,
+    "protein": 6.7,
+    "carbs": 25,
+    "fat": 42.2,
+    "saturates": 31.1,
+    "fibre": 4,
+    "sugar": 7.8,
+    "salt": 2.5
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "vegan",
+   "cuisine": "Thai",
+   "tags": [
+    "dairy-free",
+    "chilli",
+    "mushroom",
+    "okra"
+   ],
+   "hints": {
+    "cuisine": "Thai",
+    "keywords": "Dairy-Free, Vegetarian, Chilli, Mushroom, Okra, Curry, Traybake, Dinner Party"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "guardian-roast-rolled-pork-porchetta-rosemary-fennel-seeds-recipe-rac",
+   "title": "Roast rolled pork with rosemary and fennel seeds, Lazio-style",
+   "source": "The Guardian",
+   "author": "Rachel Roddy",
+   "url": "https://www.theguardian.com/food/2026/dec/24/roast-rolled-pork-porchetta-rosemary-fennel-seeds-recipe-rachel-roddy",
+   "image": "https://media.guim.co.uk/ec162953220942bd21f549f7f70b84748b8bf945/0_0_2831_3540/1599.jpg",
+   "description": "Whether you’re serving it for a celebration with potatoes, greens and apple sauce, or making an epic sandwich with the leftovers, this Italian classic always delivers",
+   "servings": 10,
+   "totalTime": 755,
+   "ingredients": [
+    "kg rectangular piece boneless pork belly",
+    "1long 600 g piece pork loin",
+    "30g sea salt flakes",
+    "3heaped tbsp minced fresh rosemary plus a few extra branches",
+    "5 garlic cloves peeled and finely minced",
+    "1tbsp fennel seeds toasted, or fennel pollen",
+    "1tsp dried chilli flakes toasted",
+    "1tbsp olive oil at room temperature"
+   ],
+   "nutrition": {
+    "kcal": 43,
+    "protein": 3.9,
+    "carbs": 2,
+    "fat": 2.3,
+    "saturates": 0.4,
+    "fibre": 0.8,
+    "sugar": 0.1,
+    "salt": 3
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "meat",
+   "cuisine": "Italian",
+   "tags": [],
+   "hints": {
+    "category": "Sunday, Dinner",
+    "cuisine": "Italian"
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "guardian-how-to-make-the-perfect-raw-brussels-sprout-salad-recipe",
+   "title": "Perfect raw brussels sprout salad",
+   "source": "The Guardian",
+   "author": "Felicity Cloake",
+   "url": "https://www.theguardian.com/food/2026/dec/27/how-to-make-the-perfect-raw-brussels-sprout-salad-recipe",
+   "image": "https://media.guim.co.uk/3c7c336b70886a48400581be030792b844a9e7d6/1102_1702_3597_4496/1600.jpg",
+   "description": "The unfairly maligned seasonal vegetable has rare power when served raw. Here’s how to build a flavourful salad around your surplus sprouts",
+   "servings": 4,
+   "totalTime": 50,
+   "ingredients": [
+    "500g brussels sprouts",
+    "Salt",
+    "0.5 Juice of lemon",
+    "0.5 long shallot or 1 small round one",
+    "2tbsp sherry vinegar or cider vinegar",
+    "1tbsp dijon mustard",
+    "0.75tsp freshly ground black pepper",
+    "0.5tsp runny honey",
+    "5tbsp extra-virgin olive oil plus a little extra",
+    "60g walnuts or almonds, roughly chopped",
+    "1 clementine or 1 tangerine or similar, or 1 small apple or 75g dried cranberries"
+   ],
+   "nutrition": {
+    "kcal": 348,
+    "protein": 4.3,
+    "carbs": 22.9,
+    "fat": 27.1,
+    "saturates": 3.4,
+    "fibre": 3.6,
+    "sugar": 16.9,
+    "salt": 0.3
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "lunch"
+   ],
+   "diet": "veggie",
+   "cuisine": "Other",
+   "tags": [],
+   "hints": {
+    "category": "Easy, Side",
+    "cuisine": ""
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "guardian-christmas-leftover-vegetables-tarte-tatin-recipe-georgina-ha",
+   "title": "Leftover veg tarte tatin",
+   "source": "The Guardian",
+   "author": "Georgina Hayden",
+   "url": "https://www.theguardian.com/food/2026/dec/27/christmas-leftover-vegetables-tarte-tatin-recipe-georgina-hayden",
+   "image": "https://media.guim.co.uk/d75a827d5072975dc49842ce4cb828ebce8ee125/0_477_5313_6638/1601.jpg",
+   "description": "You might find yourself saving Christmas veggie leftovers on purpose just to make this fabulously moreish savoury tart",
+   "servings": 6,
+   "totalTime": 50,
+   "ingredients": [
+    "2 cooked carrots",
+    "2 cooked parsnips",
+    "150g cooked brussels sprouts",
+    "50g unsalted butter",
+    "2tbsp olive oil",
+    "2 shallots peeled and cut into thin wedges",
+    "Sea salt and black pepper",
+    "sage and thyme sprigs leaves picked",
+    "2tbsp balsamic vinegar",
+    "2tbsp maple syrup",
+    "1pinch dried red chilli flakes plus extra for serving",
+    "320 g sheet ready-rolled all-butter puff pastry"
+   ],
+   "nutrition": {
+    "kcal": 358,
+    "protein": 3.8,
+    "carbs": 28.1,
+    "fat": 25.8,
+    "saturates": 11.4,
+    "fibre": 1.9,
+    "sugar": 8,
+    "salt": 0.7
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Other",
+   "tags": [],
+   "hints": {
+    "category": "Easy, Dinner",
+    "cuisine": ""
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "guardian-how-to-turn-christmas-leftovers-into-a-brilliant-boxing-day-",
+   "title": "Boxing Day bubble and squeak",
+   "source": "The Guardian",
+   "author": "Tom Hunt",
+   "url": "https://www.theguardian.com/food/2026/dec/24/how-to-turn-christmas-leftovers-into-a-brilliant-boxing-day-brunch-recipe-zero-waste-cooking",
+   "image": "https://media.guim.co.uk/1230ddd6a654a7692190c99d4e394645437a2959/0_0_3282_2462/2000.jpg",
+   "description": "A fabulous way to turn roasting tray odds and ends into a chewy-crisp patty",
+   "servings": 4,
+   "totalTime": 15,
+   "ingredients": [
+    "500g 500 g leftover roast potatoes, or leftover mashed potato",
+    "300g 300 g leftover roast or boiled vegetables (red cabbage, carrots, parsnips, brussels sprouts, etc)",
+    "1tbsp extra-virgin olive oil",
+    "1tbsp butter"
+   ],
+   "nutrition": {
+    "kcal": 157,
+    "protein": 2.5,
+    "carbs": 21.3,
+    "fat": 7,
+    "saturates": 2.5,
+    "fibre": 2.8,
+    "sugar": 1,
+    "salt": 0.1
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "breakfast"
+   ],
+   "diet": "veggie",
+   "cuisine": "British",
+   "tags": [],
+   "hints": {
+    "category": "Easy, Quick, Brunch, Breakfast",
+    "cuisine": ""
+   },
+   "addedAt": "2026-12-28"
+  },
+  {
+   "id": "guardian-quick-easy-fig-feta-tart-recipe-honey-pine-nuts-rukmini-iyer",
+   "title": "Fig and feta tart with honey and pine nuts",
+   "source": "The Guardian",
+   "author": "Rukmini Iyer",
+   "url": "https://www.theguardian.com/food/2026/dec/21/quick-easy-fig-feta-tart-recipe-honey-pine-nuts-rukmini-iyer",
+   "image": "https://media.guim.co.uk/de76e91148bee8509ac0d44f5d97f175d2452538/0_570_5160_6450/1600.jpg",
+   "description": "This is such a lovely, festive main to pull together for vegetarian guests, especially because you may well have almost all of the ingredients in the fridge already",
+   "servings": 4,
+   "totalTime": 45,
+   "ingredients": [
+    "1320 g roll shop-bought all-butter puff pastry",
+    "100g full-fat cream cheese",
+    "50g fresh basil pesto",
+    "200g feta (a vegetarian one), crumbled",
+    "10 figs sliced lengthways into thirds",
+    "3tsp runny honey",
+    "3tbsp pine nuts toasted",
+    "1handful fresh basil or mint leaves, or your choice of other soft herbs"
+   ],
+   "nutrition": {
+    "kcal": 1692,
+    "protein": 36,
+    "carbs": 123.1,
+    "fat": 116.5,
+    "saturates": 54,
+    "fibre": 6.1,
+    "sugar": 12.4,
+    "salt": 5.4
+   },
+   "nutritionSource": "estimated",
+   "meals": [
+    "dinner"
+   ],
+   "diet": "veggie",
+   "cuisine": "Other",
+   "tags": [],
+   "hints": {
+    "category": "Easy, Dinner",
+    "cuisine": ""
+   },
+   "addedAt": "2026-12-28"
+  },
   {
    "id": "bbc-simple-fish-stew",
    "title": "Quick and easy fish stew",
