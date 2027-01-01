@@ -5,6 +5,6 @@
   "scripts": {
     "update-recipes": "node scripts/update-recipes.js",
     "build-offline": "node scripts/update-recipes.js --offline",
-    "test": "node scripts/test-ingredients.js"
+    "test": "node scripts/test-ingredients.js && node scripts/test-guitar.js"
   }
 }

@@ -36,3 +36,13 @@ Serve this folder over HTTPS. Turn on GitHub Pages (Settings → Pages → Deplo
 - `npm run build-offline`: re-sort the recipes already in the library without fetching anything
 
 After changing app files, bump `VERSION` in `sw.js` so installed copies update. The weekly workflow does this for you.
+
+## First Fret (guitar app)
+
+`guitar/` holds a separate app that teaches beginner guitar and listens through the microphone. It's at `/guitar/` on the same site. It shares no code or data with Meal Match.
+
+- **Learn:** seven levels, 31 lessons, from holding the guitar and reading tab to barre chords, blues and fingerstyle. Each level opens when the one before is done, or with "Skip ahead".
+- **Listen:** names the note or chord being played, and tunes the guitar.
+- **Songs:** 17 public-domain or original songs, as chords, tab or both. The app waits for each note, plays it, or scores playing in time. Learners can paste in their own chord sheets.
+
+Where things are: `lib/content.js` (songs and lessons, with the notation explained at the top), `lib/detect.js` (note and chord recognition), `lib/player.js` (song player), `app.js` (screens). Only add songs that are out of copyright. `npm test` checks recognition against a synthesised guitar, and checks every song and lesson. After changing app files, bump `VERSION` in `guitar/sw.js`.

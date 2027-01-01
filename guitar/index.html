@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>First Fret</title>
+<meta name="claude:search" content="First Fret is a beginner guitar course that listens through the microphone. Work through seven levels of lessons, tune up, see which note or chord you are playing, look up chord diagrams, learn to read tab, and play a bank of songs that wait for the right note. Red and white, with a wooden guitar neck across the top. Also: guitar tutor, tuner, chord finder, tab player.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#c42d1c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=Yellowtail&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#learn">First Fret</a>
+  <nav aria-label="Main">
+    <a href="#learn">Learn</a><a href="#listen">Listen</a><a href="#chords">Chords</a><a href="#songs">Songs</a>
+  </nav>
+  <button id="mic" aria-pressed="false">Turn on mic</button>
+</header>
+<div id="neck"></div>
+<main id="view" tabindex="-1"><p>Loading your lessons…</p></main>
+<footer><a href="#options">Options</a><span>Sound from your microphone is checked on this device and never recorded or sent anywhere.</span></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
